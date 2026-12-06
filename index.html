@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TechNova — электроника с доставкой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0a0a0f;--bg2:#12121a;--surface:#1a1a24;--surface2:#22222e;
+  --border:#2a2a38;--text:#f0f0f5;--muted:#8a8a9a;
+  --accent:#00d4ff;--accent2:#7c3aed;--lime:#a3e635;--red:#ef4444;--gold:#fbbf24;
+  --grad:linear-gradient(135deg,#00d4ff,#7c3aed);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+.top-bar{max-width:1400px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.search-wrap{flex:1;position:relative;max-width:600px}
+.search-wrap input{width:100%;padding:10px 16px 10px 42px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font-size:.9rem;transition:border-color .3s}
+.search-wrap input:focus{border-color:var(--accent);outline:none}
+.search-wrap::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.6}
+.header-actions{display:flex;gap:8px;align-items:center;margin-left:auto}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:1.1rem;position:relative;transition:all .3s}
+.icon-btn:hover{background:var(--surface2);border-color:var(--accent)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:.7rem;font-weight:700;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.badge[hidden]{display:none}
+.user-name{font-size:.8rem;color:var(--muted);max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== CATEGORIES ===== */
+.cats{max-width:1400px;margin:0 auto;padding:0 24px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:8px 18px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:600;white-space:nowrap;transition:all .3s}
+.cats button:hover{border-color:var(--accent)}
+.cats button.on{background:var(--grad);color:#fff;border-color:transparent}
+
+/* ===== MAIN ===== */
+main{max-width:1400px;margin:0 auto;padding:24px}
+
+/* Hero */
+.hero{padding:40px;border-radius:24px;background:radial-gradient(circle at 20% 50%,rgba(0,212,255,.15),transparent 50%),radial-gradient(circle at 80% 50%,rgba(124,58,237,.15),transparent 50%),var(--surface);border:1px solid var(--border);margin-bottom:24px;position:relative;overflow:hidden}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,5vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:12px;max-width:600px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);max-width:500px;font-size:1rem}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero-badges span{font-size:.75rem;padding:5px 12px;border-radius:99px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);color:var(--accent)}
+
+/* Toolbar */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.toolbar h2{font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:700}
+.toolbar .count{color:var(--muted);font-size:.85rem;font-weight:400;margin-left:8px}
+.toolbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sort-wrap{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.sort-wrap select{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font-size:.85rem}
+.filter-btn{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font-size:.85rem;display:flex;align-items:center;gap:6px}
+.filter-btn.on{border-color:var(--accent);color:var(--accent)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s;display:flex;flex-direction:column;position:relative}
+.card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,212,255,.1)}
+.card-img{aspect-ratio:1;background:var(--surface2);position:relative;overflow:hidden;display:grid;place-items:center}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-badges{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px}
+.cbadge{font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.cbadge.new{background:var(--lime);color:#0a0a0f}
+.cbadge.hit{background:var(--accent);color:#0a0a0f}
+.cbadge.sale{background:var(--red);color:#fff}
+.card-fav{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(10,10,15,.7);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:.9rem;transition:all .3s}
+.card-fav:hover{background:var(--red);transform:scale(1.1)}
+.card-fav.on{background:var(--red)}
+.card-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card-brand{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.card-title{font-size:.9rem;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.card-rating{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--muted)}
+.card-rating .stars{color:var(--gold);letter-spacing:-2px}
+.card-price{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.price{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.05rem;color:var(--accent)}
+.price-old{font-size:.8rem;color:var(--muted);text-decoration:line-through}
+.monthly{font-size:.7rem;color:var(--muted);width:100%}
+.card-btn{width:100%;padding:9px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;font-size:.82rem;margin-top:6px;transition:all .3s}
+.card-btn:hover{opacity:.9;transform:scale(1.02)}
+.card-btn:active{transform:scale(.98)}
+
+/* Empty */
+.empty{text-align:center;padding:80px 20px;color:var(--muted)}
+.empty .big{font-size:4rem;margin-bottom:12px}
+
+/* ===== INFO ===== */
+.info-section{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.info-card .ic{font-size:1.8rem;margin-bottom:12px}
+.info-card h3{font-size:1rem;margin-bottom:6px}
+.info-card p{color:var(--muted);font-size:.85rem;line-height:1.6}
+.info-card a{color:var(--accent)}
+
+/* Footer */
+footer{max-width:1400px;margin:0 auto;padding:40px 24px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid var(--lime);color:var(--text);padding:12px 24px;border-radius:99px;font-weight:600;font-size:.85rem;z-index:300;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== COMMON BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:99px;font-weight:700;font-size:.9rem;transition:all .3s;border:0;cursor:pointer}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .card-body{padding:10px}
+  .card-title{font-size:.8rem}
+  .price{font-size:.95rem}
+  .hero{padding:24px}
+  main{padding:16px}
+  .top-bar{padding:10px 16px;gap:8px}
+  .user-name{display:none}
+}/* ===== ТРЕКЕР ДОСТАВКИ ===== */
+.tracker{margin-top:16px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.tracker-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:16px}
+.tracker-steps::before{content:"";position:absolute;top:12px;left:0;right:0;height:2px;background:var(--border);z-index:0}
+.tracker-progress{position:absolute;top:12px;left:0;height:2px;background:var(--accent);z-index:1;transition:width 1s ease}
+.step{position:relative;z-index:2;text-align:center;width:25%}
+.step-dot{width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--border);margin:0 auto 6px;display:grid;place-items:center;font-size:.8rem;transition:all .5s}
+.step.done .step-dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.active .step-dot{background:var(--grad);border-color:transparent;color:#fff;animation:pulse 1.5s infinite}
+.step-label{font-size:.7rem;color:var(--muted);font-weight:600}
+.step.done .step-label,.step.active .step-label{color:var(--text)}
+.tracker-time{font-size:.8rem;color:var(--lime);text-align:center;font-weight:700;margin-top:8px}
+</style>
+</head>
+<style>
+/* ===== PRODUCT MODAL ===== */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:all}
+.modal-content{background:var(--bg2);border:1px solid var(--border);border-radius:24px;width:100%;max-width:900px;max-height:90vh;overflow-y:auto;position:relative;transform:scale(.9);transition:transform .3s}
+.modal.open .modal-content{transform:scale(1)}
+.modal-close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:1.2rem;z-index:2}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px}
+.pd-img{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--surface)}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-info h2{font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:8px;line-height:1.2}
+.pd-brand{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.pd-rating{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.9rem}
+.pd-rating .stars{color:var(--gold);font-size:1.1rem}
+.pd-price{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.pd-price .price{font-size:2rem}
+.pd-price .price-old{font-size:1rem}
+.pd-monthly{font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.pd-monthly b{color:var(--lime)}
+.pd-desc{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:20px}
+.pd-specs{background:var(--surface);border-radius:12px;padding:16px;margin-bottom:20px}
+.pd-specs h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+.spec-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem;border-bottom:1px solid var(--border)}
+.spec-row:last-child{border-bottom:0}
+.spec-row span:first-child{color:var(--muted)}
+.spec-row span:last-child{font-weight:600;text-align:right}
+.pd-actions{display:flex;gap:10px}
+.pd-actions .btn-add{flex:1;padding:14px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;font-size:.95rem}
+.pd-actions .btn-fav{padding:14px 18px;border-radius:99px;background:var(--surface);border:1px solid var(--border)}
+
+/* Reviews */
+.reviews{padding:0 24px 24px}
+.reviews h3{font-family:'Unbounded',sans-serif;font-size:1.1rem;margin-bottom:16px}
+.reviews-summary{display:flex;align-items:center;gap:16px;background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px}
+.reviews-summary .big-num{font-family:'Unbounded',sans-serif;font-size:2.5rem;font-weight:800;color:var(--gold);line-height:1}
+.reviews-summary .info-block{flex:1}
+.reviews-summary .stars{color:var(--gold);font-size:1.1rem}
+.reviews-summary .info-block p{color:var(--muted);font-size:.8rem}
+.review{background:var(--surface);border-radius:12px;padding:14px;margin-bottom:10px}
+.review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.review-name{font-weight:700;font-size:.9rem}
+.review-stars{color:var(--gold);font-size:.85rem}
+.review-text{color:var(--muted);font-size:.85rem;line-height:1.5}
+.review-date{font-size:.75rem;color:var(--muted);margin-top:6px}
+
+/* ===== CART ===== */
+.cart-overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-panel{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:420px;background:var(--bg2);border-left:1px solid var(--border);z-index:251;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{padding:20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-head h2{font-family:'Unbounded',sans-serif;font-size:1.2rem}
+.cart-close{width:36px;height:36px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.1rem}
+.cart-items{flex:1;overflow-y:auto;padding:16px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none;background:var(--surface)}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-title{font-size:.85rem;font-weight:600;margin-bottom:4px;line-height:1.3}
+.cart-item-price{font-size:.85rem;color:var(--accent);font-weight:700}
+.cart-qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cart-qty button{width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--border);font-size:.9rem}
+.cart-qty span{min-width:20px;text-align:center;font-weight:700;font-size:.85rem}
+.cart-remove{color:var(--red);font-size:.75rem;margin-left:auto;align-self:flex-start}
+.cart-foot{padding:20px;border-top:1px solid var(--border);background:var(--surface)}
+.cart-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.cart-total .price{font-size:1.3rem}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.cart-empty .big{font-size:3rem;margin-bottom:12px}
+
+/* ===== CHECKOUT MODAL ===== */
+.checkout-content{max-width:760px}
+.checkout-body{padding:0 24px 24px}
+.co-section{margin-bottom:24px}
+.co-section h3{font-family:'Unbounded',sans-serif;font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.co-section h3 .step-num{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:.9rem;transition:border-color .3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);outline:none}
+.form-group input.error{border-color:var(--red)}
+.form-group .hint{font-size:.75rem;color:var(--muted);margin-top:4px}
+.delivery-opts,.pay-opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .3s}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:rgba(0,212,255,.08)}
+.opt input{accent-color:var(--accent)}
+.opt-info{flex:1}
+.opt-info b{font-size:.9rem;display:block}
+.opt-info span{font-size:.78rem;color:var(--muted)}
+.opt-price{font-size:.85rem;font-weight:700;color:var(--lime)}
+.opt-price.free{color:var(--lime)}
+.co-summary{background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px}
+.co-summary .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.9rem}
+.co-summary .row.total{font-weight:800;font-size:1.1rem;padding-top:10px;margin-top:8px;border-top:1px solid var(--border)}
+.co-summary .row.total span:last-child{color:var(--accent)}
+
+/* ===== INSTALLMENT (Рассрочка) ===== */
+.installment-box{background:var(--surface);border-radius:12px;padding:16px;margin-top:12px;border:1px solid var(--border)}
+.installment-box h4{font-size:.9rem;margin-bottom:12px}
+.inst-months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.inst-months button{padding:8px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);font-size:.85rem;font-weight:700;transition:all .3s}
+.inst-months button.on{background:var(--grad);color:#fff;border-color:transparent}
+.inst-result{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--border);margin-top:8px}
+.inst-result b{color:var(--lime);font-size:1.1rem}
+.inst-result span{font-size:.8rem;color:var(--muted)}
+.inst-note{font-size:.72rem;color:var(--muted);margin-top:8px}
+
+/* ===== ACCOUNT MODAL ===== */
+.account-content{max-width:700px}
+.account-body{padding:0 24px 24px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px;background:var(--surface);padding:4px;border-radius:99px}
+.auth-tabs button{flex:1;padding:10px;border-radius:99px;font-size:.9rem;font-weight:700;transition:all .3s}
+.auth-tabs button.on{background:var(--grad);color:#fff}
+.auth-form{max-width:400px;margin:0 auto}
+.auth-switch{text-align:center;font-size:.85rem;color:var(--muted);margin-top:16px}
+.auth-switch button{color:var(--accent);font-weight:700}
+.profile-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.profile-avatar{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:1.6rem;font-family:'Unbounded',sans-serif;font-weight:800;color:#fff}
+.profile-info h3{font-family:'Unbounded',sans-serif;font-size:1.2rem;margin-bottom:2px}
+.profile-info p{color:var(--muted);font-size:.85rem}
+.profile-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.profile-actions button{padding:8px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:.8rem;font-weight:700}
+.order-history h3{font-family:'Unbounded',sans-serif;font-size:1rem;margin-bottom:12px}
+.order-item{background:var(--surface);border-radius:12px;padding:14px;margin-bottom:10px}
+.order-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.order-item-id{font-family:'Unbounded',sans-serif;font-size:.85rem;font-weight:700}
+.order-item-status{font-size:.7rem;padding:3px 10px;border-radius:99px;background:rgba(163,230,53,.2);color:var(--lime);font-weight:700}
+.order-item-status.delivered{background:rgba(0,212,255,.2);color:var(--accent)}
+.order-item-meta{font-size:.8rem;color:var(--muted);line-height:1.6}
+.order-item-total{font-weight:700;color:var(--accent);margin-top:6px}
+.no-orders{text-align:center;padding:40px 20px;color:var(--muted)}
+.no-orders .big{font-size:2.5rem;margin-bottom:8px}
+
+/* ===== ADDRESSES MODAL ===== */
+.addresses-content{max-width:600px}
+.addresses-body{padding:0 24px 24px}
+.addr-item{background:var(--surface);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.addr-item .ic{font-size:1.4rem}
+.addr-item-info{flex:1}
+.addr-item-info b{font-size:.9rem;display:block;margin-bottom:2px}
+.addr-item-info p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.addr-item-actions{display:flex;gap:6px}
+.addr-item-actions button{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:grid;place-items:center;font-size:.9rem}
+.addr-form{background:var(--surface);border-radius:12px;padding:16px;margin-top:16px}
+
+/* ===== AI CHAT ===== */
+.ai-btn{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:var(--grad);color:#fff;font-size:1.5rem;display:grid;place-items:center;z-index:150;box-shadow:0 8px 32px rgba(0,212,255,.4);transition:all .3s;animation:bounce 3s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ai-btn:hover{transform:scale(1.1);animation:none}
+.ai-panel{position:fixed;bottom:96px;right:24px;width:calc(100% - 48px);max-width:380px;height:min(500px,70vh);background:var(--bg2);border:1px solid var(--border);border-radius:20px;z-index:150;display:flex;flex-direction:column;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(20px) scale(.95);transition:all .3s;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ai-panel.open{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.ai-head{padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.ai-avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:1.1rem}
+.ai-head-info{flex:1}
+.ai-head-info b{font-size:.9rem;display:block}
+.ai-head-info span{font-size:.72rem;color:var(--lime)}
+.ai-close{width:32px;height:32px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:1rem}
+.ai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.85rem;line-height:1.5}
+.msg.bot{background:var(--surface);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--grad);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--surface)}
+.ai-input input{flex:1;padding:10px 14px;border-radius:99px;border:1px solid var(--border);background:var(--bg2);font-size:.85rem}
+.ai-input button{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}
+
+/* ===== SUCCESS MODAL ===== */
+.success-content{max-width:500px;text-align:center;padding:40px 24px}
+.success-content .big-icon{font-size:5rem;margin-bottom:16px;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.success-content h2{font-family:'Unbounded',sans-serif;font-size:1.6rem;margin-bottom:12px}
+.success-content p{color:var(--muted);margin-bottom:8px;font-size:.9rem}
+.success-order-id{font-family:'Unbounded',sans-serif;font-size:1.2rem;color:var(--accent);margin:16px 0;padding:12px;background:var(--surface);border-radius:12px}
+.success-content .btn{margin-top:8px}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .pd-grid{grid-template-columns:1fr;padding:16px}
+  .reviews{padding:0 16px 16px}
+  .form-row{grid-template-columns:1fr}
+  .checkout-body,.account-body,.addresses-body{padding:0 16px 16px}
+  .ai-btn{bottom:90px;right:16px}
+  .ai-panel{right:16px;bottom:160px;max-width:calc(100% - 32px)}
+  .inst-months{grid-template-columns:repeat(3,1fr)}
+  .profile-head{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="logo">TECHNOVA</div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Поиск по 150+ товарам…" aria-label="Поиск">
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="accountBtn" aria-label="Аккаунт">👤</button>
+      <button class="icon-btn" id="cartBtn" aria-label="Корзина">🛒<span class="badge" id="cartBadge" hidden>0</span></button>
+    </div>
+  </div>
+  <div class="cats" id="cats"></div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Электроника, которой<br><span class="grad">можно доверять</span></h1>
+    <p>150+ реальных моделей, честные характеристики, гарантия и доставка за 2 часа. Рассрочка 0-0-12.</p>
+    <div class="hero-badges">
+      <span>✓ Официальная гарантия</span>
+      <span>✓ Доставка от 2 часов</span>
+      <span>✓ Рассрочка 0-0-12</span>
+      <span>✓ Возврат 14 дней</span>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <h2>Каталог <span class="count" id="count"></span></h2>
+    <div class="toolbar-right">
+      <button class="filter-btn" id="favFilter">❤️ Избранное</button>
+      <div class="sort-wrap">
+        <span>Сортировка:</span>
+        <select id="sort">
+          <option value="pop">Популярные</option>
+          <option value="price-asc">Сначала дешёвые</option>
+          <option value="price-desc">Сначала дорогие</option>
+          <option value="rating">По рейтингу</option>
+          <option value="new">Новинки</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <div class="big">🔍</div>
+    <p>Ничего не найдено. Попробуй другой запрос.</p>
+  </div>
+
+  <div class="info-section">
+    <div class="info-card">
+      <div class="ic">📍</div>
+      <h3>Адрес магазина</h3>
+      <p>г. Алматы, ул. Абая 150, ТЦ «Nova», 2 этаж.<br>Ежедневно 10:00–22:00.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic">📞</div>
+      <h3>Поддержка</h3>
+      <p><a href="tel:+77771234567">+7 777 123 45 67</a><br>Круглосуточно, без выходных.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic">🚚</div>
+      <h3>Доставка</h3>
+      <p>По городу — от 2 часов. Бесплатно от 30 000 ₸. По Казахстану — 1–3 дня.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic">💳</div>
+      <h3>Оплата и рассрочка</h3>
+      <p>Карта, наличные, Kaspi QR. Рассрочка 0-0-12 без переплат.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 TechNova · Электроника с доставкой · Алматы</p>
+</footer>
+
+<!-- МОДАЛКА ТОВАРА -->
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="modal-close" id="productModalClose" aria-label="Закрыть">✕</button>
+    <div id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ОФОРМЛЕНИЯ ЗАКАЗА -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-content checkout-content">
+    <button class="modal-close" id="checkoutClose" aria-label="Закрыть">✕</button>
+    <div class="checkout-body">
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:1.4rem;margin-bottom:20px;padding-top:16px">Оформление заказа</h2>
+
+      <div class="co-section">
+        <h3><span class="step-num">1</span> Контактные данные</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя *</label>
+            <input id="coName" placeholder="Данияр" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label>Телефон *</label>
+            <input id="coPhone" type="tel" placeholder="+7 777 123 45 67" value="+7 ">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email (необязательно)</label>
+          <input id="coEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="co-section">
+        <h3><span class="step-num">2</span> Способ получения</h3>
+        <div class="delivery-opts">
+          <label class="opt on" data-del="d">
+            <input type="radio" name="del" value="d" checked>
+            <div class="opt-info"><b>🚚 Доставка курьером</b><span>2–4 часа по Алматы</span></div>
+            <span class="opt-price free">бесплатно от 30 000 ₸</span>
+          </label>
+          <label class="opt" data-del="p">
+            <input type="radio" name="del" value="p">
+            <div class="opt-info"><b>🏪 Самовывоз</b><span>ТЦ «Nova», ул. Абая 150, 2 этаж</span></div>
+            <span class="opt-price free">бесплатно</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="co-section" id="addressSection">
+        <h3><span class="step-num">3</span> Адрес доставки</h3>
+        <div class="form-group">
+          <label>Город</label>
+          <select id="coCity">
+            <option>Алматы</option>
+            <option>Астана</option>
+            <option>Шымкент</option>
+            <option>Караганда</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Улица, дом, квартира *</label>
+          <input id="coAddress" placeholder="ул. Абая 150, кв. 25">
+        </div>
+        <div class="form-group">
+          <label>Комментарий курьеру</label>
+          <textarea id="coComment" rows="2" placeholder="Подъезд, этаж, код домофона…"></textarea>
+        </div>
+      </div>
+
+      <div class="co-section">
+        <h3><span class="step-num">4</span> Оплата</h3>
+        <div class="pay-opts">
+          <label class="opt on" data-pay="card">
+            <input type="radio" name="pay" value="card" checked>
+            <div class="opt-info"><b>💳 Картой онлайн</b><span>Visa, Mastercard</span></div>
+          </label>
+          <label class="opt" data-pay="cash">
+            <input type="radio" name="pay" value="cash">
+            <div class="opt-info"><b>💵 Наличными при получении</b><span>Курьеру или в магазине</span></div>
+          </label>
+          <label class="opt" data-pay="kaspi">
+            <input type="radio" name="pay" value="kaspi">
+            <div class="opt-info"><b>📱 Kaspi QR</b><span>Оплата через приложение</span></div>
+          </label>
+          <label class="opt" data-pay="installment">
+            <input type="radio" name="pay" value="installment">
+            <div class="opt-info"><b>📅 Рассрочка 0-0-12</b><span>Без переплат, одобрение за 1 минуту</span></div>
+          </label>
+        </div>
+        <div class="installment-box" id="installmentBox" hidden>
+          <h4>Выберите срок рассрочки</h4>
+          <div class="inst-months" id="instMonths">
+            <button data-m="3">3 мес</button>
+            <button data-m="6">6 мес</button>
+            <button data-m="9">9 мес</button>
+            <button data-m="12" class="on">12 мес</button>
+          </div>
+          <div class="inst-result">
+            <span>Платёж в месяц</span>
+            <b id="instMonthly">0 ₸</b>
+          </div>
+          <p class="inst-note">Рассрочка предоставляется банком-партнёром. Без первоначального взноса и переплат.</p>
+        </div>
+      </div>
+
+      <div class="co-summary">
+        <div class="row"><span>Товары</span><span id="coSubtotal">0 ₸</span></div>
+        <div class="row"><span>Доставка</span><span id="coDelivery">0 ₸</span></div>
+        <div class="row"><span>Скидка</span><span id="coDiscount">0 ₸</span></div>
+        <div class="row total"><span>Итого</span><span id="coTotal">0 ₸</span></div>
+      </div>
+
+      <p class="err" id="coErr" style="color:var(--red);font-weight:700;min-height:1.4em;margin:8px 0"></p>
+      <button class="btn btn-primary btn-block" id="coSubmit">Подтвердить заказ</button>
+      <p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px">Нажимая кнопку, вы соглашаетесь с условиями обработки данных</p>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА АККАУНТА -->
+<div class="modal" id="accountModal">
+  <div class="modal-content account-content">
+    <button class="modal-close" id="accountClose" aria-label="Закрыть">✕</button>
+    <div class="account-body" id="accountBody"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА АДРЕСОВ -->
+<div class="modal" id="addressesModal">
+  <div class="modal-content addresses-content">
+    <button class="modal-close" id="addressesClose" aria-label="Закрыть">✕</button>
+    <div class="addresses-body">
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:1.3rem;margin-bottom:16px;padding-top:16px">Мои адреса</h2>
+      <div id="addressesList"></div>
+      <div class="addr-form">
+        <h3 style="font-size:.9rem;margin-bottom:12px">Добавить адрес</h3>
+        <div class="form-group">
+          <label>Название (Дом, Работа)</label>
+          <input id="addrLabel" placeholder="Дом">
+        </div>
+        <div class="form-group">
+          <label>Адрес</label>
+          <input id="addrFull" placeholder="ул. Абая 150, кв. 25">
+        </div>
+        <button class="btn btn-primary btn-block" id="addrSave">Сохранить адрес</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА УСПЕХА -->
+<div class="modal" id="successModal">
+  <div class="modal-content success-content">
+    <div class="big-icon">🎉</div>
+    <h2>Заказ оформлен!</h2>
+    <p>Мы уже собираем ваш заказ и позвоним для подтверждения.</p>
+    <div class="success-order-id" id="successOrderId">#TN-000000</div>
+    <p style="font-size:.8rem">Курьер приедет в течение 2–4 часов</p>
+    <button class="btn btn-primary btn-block" id="successClose" style="margin-top:16px">Отлично</button>
+  </div>
+</div>
+
+<!-- КОРЗИНА -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Корзина</h2>
+    <button class="cart-close" id="cartClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-total">
+      <span>Итого:</span>
+      <span class="price" id="cartTotal">0 ₸</span>
+    </div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</div>
+
+<!-- ИИ-ЧАТ -->
+<button class="ai-btn" id="aiBtn" aria-label="ИИ-помощник">🤖</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-head-info"><b>Nova AI</b><span>● онлайн</span></div>
+    <button class="ai-close" id="aiClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-input">
+    <input id="aiInput" placeholder="Спроси про доставку, гарантию…" aria-label="Сообщение">
+    <button id="aiSend" aria-label="Отправить">➤</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== КАТЕГОРИИ =====
+const CATS = ["Все","Смартфоны","Ноутбуки","Наушники","Планшеты","Умные часы","Умный дом","Аксессуары","Телевизоры","Консоли"];
+
+// ===== 150+ РЕАЛЬНЫХ ТОВАРОВ =====
+// [cat, brand, name, price, oldPrice, rating, reviewsCount, imgId, specs{}, isNew, isHit]
+const RAW = [
+// ===== СМАРТФОНЫ (30) =====
+["Смартфоны","Apple","iPhone 15 Pro 128 ГБ",549990,0,4.9,342,"photo-1592750475338-74b7b21085ab",{"Экран":"6.1\" OLED 120 Гц","Процессор":"A17 Pro","Память":"128 ГБ","Камера":"48+12+12 Мп","Батарея":"3274 мАч"},false,true],
+["Смартфоны","Apple","iPhone 15 Pro Max 256 ГБ",649990,0,4.9,289,"photo-1592750475338-74b7b21085ab",{"Экран":"6.7\" OLED 120 Гц","Процессор":"A17 Pro","Память":"256 ГБ","Камера":"48+12+12 Мп","Батарея":"4441 мАч"},false,true],
+["Смартфоны","Apple","iPhone 15 128 ГБ",449990,0,4.8,412,"photo-1592750475338-74b7b21085ab",{"Экран":"6.1\" OLED","Процессор":"A16 Bionic","Память":"128 ГБ","Камера":"48+12 Мп","Батарея":"3349 мАч"},false,false],
+["Смартфоны","Apple","iPhone 14 128 ГБ",399990,449990,4.7,521,"photo-1592750475338-74b7b21085ab",{"Экран":"6.1\" OLED","Процессор":"A15 Bionic","Память":"128 ГБ","Камера":"12+12 Мп","Батарея":"3279 мАч"},false,false],
+["Смартфоны","Apple","iPhone 13 128 ГБ",329990,379990,4.6,678,"photo-1592750475338-74b7b21085ab",{"Экран":"6.1\" OLED","Процессор":"A15 Bionic","Память":"128 ГБ","Камера":"12+12 Мп","Батарея":"3240 мАч"},false,false],
+["Смартфоны","Samsung","Galaxy S24 Ultra 256 ГБ",599990,0,4.8,412,"photo-1610945265064-0e34e5519bbf",{"Экран":"6.8\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 3","Память":"256 ГБ","Камера":"200+50+12+10 Мп","Батарея":"5000 мАч"},false,true],
+["Смартфоны","Samsung","Galaxy S24+ 256 ГБ",449990,0,4.7,234,"photo-1610945265064-0e34e5519bbf",{"Экран":"6.7\" AMOLED 120 Гц","Процессор":"Exynos 2400","Память":"256 ГБ","Камера":"50+12+10 Мп","Батарея":"4900 мАч"},false,false],
+["Смартфоны","Samsung","Galaxy S24 128 ГБ",399990,0,4.6,287,"photo-1610945265064-0e34e5519bbf",{"Экран":"6.2\" AMOLED 120 Гц","Процессор":"Exynos 2400","Память":"128 ГБ","Камера":"50+12+10 Мп","Батарея":"4000 мАч"},true,false],
+["Смартфоны","Samsung","Galaxy A55 128 ГБ",159990,179990,4.4,678,"photo-1610945265064-0e34e5519bbf",{"Экран":"6.6\" AMOLED 120 Гц","Процессор":"Exynos 1480","Память":"128 ГБ","Камера":"50+12+5 Мп","Батарея":"5000 мАч"},false,false],
+["Смартфоны","Samsung","Galaxy A35 128 ГБ",119990,139990,4.3,543,"photo-1610945265064-0e34e5519bbf",{"Экран":"6.6\" AMOLED 120 Гц","Процессор":"Exynos 1380","Память":"128 ГБ","Камера":"50+8+5 Мп","Батарея":"5000 мАч"},false,false],
+["Смартфоны","Xiaomi","Xiaomi 14 256 ГБ",329990,0,4.7,234,"photo-1598327105666-5b89351aff97",{"Экран":"6.36\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 3","Память":"256 ГБ","Камера":"50+50+50 Мп","Батарея":"4610 мАч"},true,true],
+["Смартфоны","Xiaomi","Xiaomi 14 Ultra 512 ГБ",549990,0,4.8,156,"photo-1598327105666-5b89351aff97",{"Экран":"6.73\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 3","Память":"512 ГБ","Камера":"50+50+50+50 Мп","Батарея":"5300 мАч"},true,true],
+["Смартфоны","Xiaomi","Redmi Note 13 Pro 256 ГБ",129990,149990,4.5,890,"photo-1598327105666-5b89351aff97",{"Экран":"6.67\" AMOLED 120 Гц","Процессор":"Snapdragon 7s Gen 2","Память":"256 ГБ","Камера":"200+8+2 Мп","Батарея":"5100 мАч"},false,false],
+["Смартфоны","Xiaomi","Redmi Note 13 128 ГБ",79990,89990,4.3,1023,"photo-1598327105666-5b89351aff97",{"Экран":"6.67\" AMOLED 120 Гц","Процессор":"Dimensity 6080","Память":"128 ГБ","Камера":"108+8+2 Мп","Батарея":"5000 мАч"},false,false],
+["Смартфоны","Xiaomi","Poco X6 Pro 256 ГБ",149990,0,4.6,345,"photo-1598327105666-5b89351aff97",{"Экран":"6.67\" AMOLED 120 Гц","Процессор":"Dimensity 8300 Ultra","Память":"256 ГБ","Камера":"64+8+2 Мп","Батарея":"5000 мАч"},true,false],
+["Смартфоны","Google","Pixel 8 Pro 128 ГБ",429990,0,4.8,156,"photo-1598327105666-5b89351aff97",{"Экран":"6.7\" OLED 120 Гц","Процессор":"Tensor G3","Память":"128 ГБ","Камера":"50+48+48 Мп","Батарея":"5050 мАч"},false,true],
+["Смартфоны","Google","Pixel 8 128 ГБ",329990,0,4.7,198,"photo-1598327105666-5b89351aff97",{"Экран":"6.2\" OLED 120 Гц","Процессор":"Tensor G3","Память":"128 ГБ","Камера":"50+12 Мп","Батарея":"4575 мАч"},false,false],
+["Смартфоны","Google","Pixel 7a 128 ГБ",199990,229990,4.5,267,"photo-1598327105666-5b89351aff97",{"Экран":"6.1\" OLED 90 Гц","Процессор":"Tensor G2","Память":"128 ГБ","Камера":"64+13 Мп","Батарея":"4385 мАч"},false,false],
+["Смартфоны","Nothing","Nothing Phone (2) 256 ГБ",249990,0,4.6,98,"photo-1598327105666-5b89351aff97",{"Экран":"6.7\" OLED 120 Гц","Процессор":"Snapdragon 8+ Gen 1","Память":"256 ГБ","Камера":"50+50 Мп","Батарея":"4700 мАч"},true,false],
+["Смартфоны","Nothing","Nothing Phone (2a) 128 ГБ",139990,0,4.4,76,"photo-1598327105666-5b89351aff97",{"Экран":"6.7\" AMOLED 120 Гц","Процессор":"Dimensity 7200 Pro","Память":"128 ГБ","Камера":"50+50 Мп","Батарея":"5000 мАч"},true,false],
+["Смартфоны","OnePlus","OnePlus 12 256 ГБ",379990,0,4.7,178,"photo-1598327105666-5b89351aff97",{"Экран":"6.82\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 3","Память":"256 ГБ","Камера":"50+48+64 Мп","Батарея":"5400 мАч"},false,true],
+["Смартфоны","OnePlus","OnePlus Nord 3 128 ГБ",179990,0,4.5,134,"photo-1598327105666-5b89351aff97",{"Экран":"6.74\" AMOLED 120 Гц","Процессор":"Dimensity 9000","Память":"128 ГБ","Камера":"50+8+2 Мп","Батарея":"5000 мАч"},false,false],
+["Смартфоны","Huawei","P60 Pro 256 ГБ",399990,0,4.6,89,"photo-1598327105666-5b89351aff97",{"Экран":"6.67\" OLED 120 Гц","Процессор":"Snapdragon 8+ Gen 1","Память":"256 ГБ","Камера":"48+13+48 Мп","Батарея":"4815 мАч"},false,false],
+["Смартфоны","Huawei","Nova 12 256 ГБ",159990,0,4.3,67,"photo-1598327105666-5b89351aff97",{"Экран":"6.7\" OLED 120 Гц","Процессор":"Kirin 8000","Память":"256 ГБ","Камера":"50+8 Мп","Батарея":"4600 мАч"},true,false],
+["Смартфоны","OPPO","Find X7 Ultra 256 ГБ",499990,0,4.7,78,"photo-1598327105666-5b89351aff97",{"Экран":"6.82\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 3","Память":"256 ГБ","Камера":"50+50+50+50 Мп","Батарея":"5000 мАч"},true,false],
+["Смартфоны","OPPO","Reno 11 256 ГБ",179990,0,4.4,112,"photo-1598327105666-5b89351aff97",{"Экран":"6.7\" AMOLED 120 Гц","Процессор":"Dimensity 8200","Память":"256 ГБ","Камера":"50+8+2 Мп","Батарея":"5000 мАч"},false,false],
+["Смартфоны","Vivo","X100 Pro 256 ГБ",429990,0,4.7,98,"photo-1598327105666-5b89351aff97",{"Экран":"6.78\" AMOLED 120 Гц","Процессор":"Dimensity 9300","Память":"256 ГБ","Камера":"50+50+50 Мп","Батарея":"5400 мАч"},true,false],
+["Смартфоны","Vivo","V30 256 ГБ",169990,0,4.4,87,"photo-1598327105666-5b89351aff97",{"Экран":"6.78\" AMOLED 120 Гц","Процессор":"Snapdragon 7 Gen 3","Память":"256 ГБ","Камера":"50+50 Мп","Батарея":"5000 мАч"},false,false],
+["Смартфоны","Realme","GT 5 Pro 256 ГБ",249990,0,4.5,134,"photo-1598327105666-5b89351aff97",{"Экран":"6.78\" AMOLED 144 Гц","Процессор":"Snapdragon 8 Gen 3","Память":"256 ГБ","Камера":"50+8+50 Мп","Батарея":"5400 мАч"},true,false],
+["Смартфоны","Realme","12 Pro+ 256 ГБ",139990,0,4.3,198,"photo-1598327105666-5b89351aff97",{"Экран":"6.7\" AMOLED 120 Гц","Процессор":"Snapdragon 7s Gen 2","Память":"256 ГБ","Камера":"200+8+2 Мп","Батарея":"5000 мАч"},false,false],
+
+// ===== НОУТБУКИ (25) =====
+["Ноутбуки","Apple","MacBook Air 13 M3 8/256",649990,0,4.9,267,"photo-1517336714731-489689fd1ca8",{"Экран":"13.6\" Liquid Retina","Процессор":"Apple M3","ОЗУ":"8 ГБ","SSD":"256 ГБ","Автономность":"18 ч"},false,true],
+["Ноутбуки","Apple","MacBook Air 15 M3 8/512",749990,0,4.9,189,"photo-1517336714731-489689fd1ca8",{"Экран":"15.3\" Liquid Retina","Процессор":"Apple M3","ОЗУ":"8 ГБ","SSD":"512 ГБ","Автономность":"18 ч"},true,true],
+["Ноутбуки","Apple","MacBook Pro 14 M3 Pro 18/512",999990,0,4.9,145,"photo-1517336714731-489689fd1ca8",{"Экран":"14.2\" Liquid Retina XDR","Процессор":"Apple M3 Pro","ОЗУ":"18 ГБ","SSD":"512 ГБ","Автономность":"18 ч"},true,true],
+["Ноутбуки","Apple","MacBook Pro 16 M3 Max 36/1TB",1399990,0,4.9,67,"photo-1517336714731-489689fd1ca8",{"Экран":"16.2\" Liquid Retina XDR","Процессор":"Apple M3 Max","ОЗУ":"36 ГБ","SSD":"1 ТБ","Автономность":"22 ч"},true,false],
+["Ноутбуки","Dell","XPS 15 i7/16/512",899990,0,4.6,89,"photo-1496181133206-80ce9b88a853",{"Экран":"15.6\" OLED","Процессор":"Intel Core i7-13700H","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"13 ч"},false,false],
+["Ноутбуки","Dell","XPS 13 Plus i7/16/512",749990,0,4.5,67,"photo-1496181133206-80ce9b88a853",{"Экран":"13.4\" OLED touch","Процессор":"Intel Core i7-1360P","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"12 ч"},false,false],
+["Ноутбуки","Dell","Alienware m16 RTX 4070",1199990,0,4.7,45,"photo-1496181133206-80ce9b88a853",{"Экран":"16\" QHD+ 240 Гц","Процессор":"Intel Core i9-13900HX","ОЗУ":"32 ГБ","SSD":"1 ТБ","Видео":"RTX 4070"},false,true],
+["Ноутбуки","Lenovo","ThinkPad X1 Carbon i7/16/512",849990,0,4.8,67,"photo-1496181133206-80ce9b88a853",{"Экран":"14\" IPS","Процессор":"Intel Core i7-1355U","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"15 ч"},false,true],
+["Ноутбуки","Lenovo","IdeaPad Pro 5 Ryzen 7/16/512",399990,449990,4.4,234,"photo-1496181133206-80ce9b88a853",{"Экран":"16\" IPS 120 Гц","Процессор":"AMD Ryzen 7 7840HS","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"10 ч"},false,false],
+["Ноутбуки","Lenovo","Legion 5 Pro RTX 4060",699990,0,4.6,156,"photo-1496181133206-80ce9b88a853",{"Экран":"16\" QHD 165 Гц","Процессор":"AMD Ryzen 7 7745HX","ОЗУ":"16 ГБ","SSD":"1 ТБ","Видео":"RTX 4060"},false,true],
+["Ноутбуки","Asus","Zenbook 14 OLED i5/16/512",449990,499990,4.5,112,"photo-1496181133206-80ce9b88a853",{"Экран":"14\" OLED","Процессор":"Intel Core i5-1335U","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"12 ч"},false,false],
+["Ноутбуки","Asus","ROG Zephyrus G14 R9/16/1TB",849990,0,4.7,76,"photo-1496181133206-80ce9b88a853",{"Экран":"14\" QHD 165 Гц","Процессор":"AMD Ryzen 9 7940HS","ОЗУ":"16 ГБ","SSD":"1 ТБ","Видео":"RTX 4060"},false,true],
+["Ноутбуки","Asus","Vivobook 16 i5/8/512",249990,279990,4.2,345,"photo-1496181133206-80ce9b88a853",{"Экран":"16\" IPS","Процессор":"Intel Core i5-1235U","ОЗУ":"8 ГБ","SSD":"512 ГБ","Автономность":"8 ч"},false,false],
+["Ноутбуки","HP","Spectre x360 i7/16/1TB",799990,0,4.6,54,"photo-1496181133206-80ce9b88a853",{"Экран":"13.5\" OLED touch","Процессор":"Intel Core i7-1355U","ОЗУ":"16 ГБ","SSD":"1 ТБ","Автономность":"14 ч"},true,false],
+["Ноутбуки","HP","Envy 15 Ryzen 7/16/512",499990,0,4.3,98,"photo-1496181133206-80ce9b88a853",{"Экран":"15.6\" IPS","Процессор":"AMD Ryzen 7 7735U","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"11 ч"},false,false],
+["Ноутбуки","HP","Omen 16 RTX 4060",649990,0,4.5,78,"photo-1496181133206-80ce9b88a853",{"Экран":"16.1\" QHD 165 Гц","Процессор":"Intel Core i7-13700H","ОЗУ":"16 ГБ","SSD":"512 ГБ","Видео":"RTX 4060"},false,false],
+["Ноутбуки","Acer","Predator Helios Neo RTX 4060",699990,0,4.5,67,"photo-1496181133206-80ce9b88a853",{"Экран":"16\" WQXGA 165 Гц","Процессор":"Intel Core i7-13700HX","ОЗУ":"16 ГБ","SSD":"1 ТБ","Видео":"RTX 4060"},false,false],
+["Ноутбуки","Acer","Swift Go 14 i5/16/512",349990,0,4.3,123,"photo-1496181133206-80ce9b88a853",{"Экран":"14\" OLED 90 Гц","Процессор":"Intel Core i5-13500H","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"10 ч"},false,false],
+["Ноутбуки","MSI","Katana 15 RTX 4060",599990,0,4.4,89,"photo-1496181133206-80ce9b88a853",{"Экран":"15.6\" FHD 144 Гц","Процессор":"Intel Core i7-13620H","ОЗУ":"16 ГБ","SSD":"512 ГБ","Видео":"RTX 4060"},false,false],
+["Ноутбуки","MSI","Prestige 14 Evo i7/16/512",549990,0,4.5,45,"photo-1496181133206-80ce9b88a853",{"Экран":"14\" FHD+","Процессор":"Intel Core i7-1360P","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"10 ч"},true,false],
+["Ноутбуки","Huawei","MateBook X Pro i7/16/1TB",699990,0,4.6,67,"photo-1496181133206-80ce9b88a853",{"Экран":"14.2\" OLED touch","Процессор":"Intel Core i7-1360P","ОЗУ":"16 ГБ","SSD":"1 ТБ","Автономность":"11 ч"},false,false],
+["Ноутбуки","Microsoft","Surface Laptop 6 i7/16/512",799990,0,4.5,56,"photo-1496181133206-80ce9b88a853",{"Экран":"13.5\" PixelSense touch","Процессор":"Intel Core i7-1365U","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"15 ч"},true,false],
+["Ноутбуки","Razer","Blade 15 RTX 4070",1149990,0,4.6,34,"photo-1496181133206-80ce9b88a853",{"Экран":"15.6\" QHD 240 Гц","Процессор":"Intel Core i7-13800H","ОЗУ":"16 ГБ","SSD":"1 ТБ","Видео":"RTX 4070"},false,false],
+["Ноутбуки","Framework","Laptop 13 Ryzen 7/16/512",549990,0,4.4,23,"photo-1496181133206-80ce9b88a853",{"Экран":"13.5\" 3:2","Процессор":"AMD Ryzen 7 7840U","ОЗУ":"16 ГБ","SSD":"512 ГБ","Автономность":"12 ч"},true,false],
+["Ноутбуки","Chuwi","GemiBook XPro 8/256",129990,149990,3.9,234,"photo-1496181133206-80ce9b88a853",{"Экран":"14.1\" IPS","Процессор":"Intel N100","ОЗУ":"8 ГБ","SSD":"256 ГБ","Автономность":"8 ч"},false,false],
+
+// ===== НАУШНИКИ (25) =====
+["Наушники","Apple","AirPods Pro 2 USB-C",129990,0,4.9,534,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 30 ч","Чип":"H2"},false,true],
+["Наушники","Apple","AirPods 4",89990,0,4.6,234,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Нет","Автономность":"5 ч + 30 ч","Чип":"H2"},true,false],
+["Наушники","Apple","AirPods Max USB-C",249990,0,4.7,167,"photo-1505740420928-5e560c06d30e",{"Тип":"Накладные","ANC":"Да","Автономность":"20 ч","Чип":"H1"},false,true],
+["Наушники","Sony","WH-1000XM5",149990,169990,4.8,412,"photo-1583394838336-acd977736f90",{"Тип":"Накладные","ANC":"Да","Автономность":"30 ч","Кодеки":"LDAC, AAC"},false,true],
+["Наушники","Sony","WF-1000XM5",119990,0,4.7,289,"photo-1583394838336-acd977736f90",{"Тип":"TWS","ANC":"Да","Автономность":"8 ч + 24 ч","Кодеки":"LDAC, AAC"},false,false],
+["Наушники","Sony","WH-CH720N",49990,59990,4.4,345,"photo-1583394838336-acd977736f90",{"Тип":"Накладные","ANC":"Да","Автономность":"35 ч","Кодеки":"AAC, SBC"},false,false],
+["Наушники","Bose","QuietComfort Ultra",169990,0,4.7,198,"photo-1546435770-a3e426bf472b",{"Тип":"Накладные","ANC":"Да","Автономность":"24 ч","Пространственный звук":"Да"},true,false],
+["Наушники","Bose","QuietComfort Earbuds II",109990,0,4.5,234,"photo-1546435770-a3e426bf472b",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 18 ч","Пространственный звук":"Да"},false,false],
+["Наушники","Samsung","Galaxy Buds3 Pro",99990,0,4.5,287,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 24 ч","Кодек":"SSC"},true,false],
+["Наушники","Samsung","Galaxy Buds FE",39990,0,4.2,345,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 21 ч","Кодек":"AAC"},false,false],
+["Наушники","Nothing","Nothing Ear (2)",59990,69990,4.4,176,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 30 ч","Кодек":"LHDC 5.0"},false,true],
+["Наушники","Nothing","Nothing Ear (a)",39990,0,4.3,123,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 36 ч","Кодек":"LDAC"},true,false],
+["Наушники","JBL","Tour Pro 3",89990,0,4.5,143,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"8 ч + 32 ч","Кейс с экраном":"Да"},true,false],
+["Наушники","JBL","Tune 770NC",29990,34990,4.2,456,"photo-1505740420928-5e560c06d30e",{"Тип":"Накладные","ANC":"Да","Автономность":"70 ч","Кодек":"AAC"},false,false],
+["Наушники","Sennheiser","Momentum 4",129990,0,4.7,98,"photo-1583394838336-acd977736f90",{"Тип":"Накладные","ANC":"Да","Автономность":"60 ч","Кодек":"aptX Adaptive"},false,false],
+["Наушники","Sennheiser","Accentum Plus",69990,0,4.5,67,"photo-1583394838336-acd977736f90",{"Тип":"Накладные","ANC":"Да","Автономность":"50 ч","Кодек":"aptX Adaptive"},true,false],
+["Наушники","Beats","Studio Pro",109990,0,4.4,156,"photo-1505740420928-5e560c06d30e",{"Тип":"Накладные","ANC":"Да","Автономность":"40 ч","Чип":"H2"},false,false],
+["Наушники","Beats","Fit Pro",59990,69990,4.3,234,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 24 ч","Чип":"H1"},false,false],
+["Наушники","Google","Pixel Buds Pro 2",89990,0,4.5,178,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"12 ч + 31 ч","Чип":"Tensor A1"},true,false],
+["Наушники","Huawei","FreeBuds Pro 3",79990,0,4.5,145,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"6 ч + 24 ч","Кодек":"L2HC"},false,false],
+["Наушники","Xiaomi","Buds 5 Pro",49990,0,4.4,234,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"10 ч + 40 ч","Кодек":"LDAC"},false,false],
+["Наушники","Anker","Soundcore Space Q45",39990,0,4.4,345,"photo-1505740420928-5e560c06d30e",{"Тип":"Накладные","ANC":"Да","Автономность":"50 ч","Кодек":"LDAC"},false,false],
+["Наушники","Anker","Soundcore Liberty 4 NC",29990,0,4.3,456,"photo-1505740420928-5e560c06d30e",{"Тип":"TWS","ANC":"Да","Автономность":"10 ч + 40 ч","Кодек":"LDAC"},false,false],
+["Наушники","Marshall","Major V",59990,0,4.5,89,"photo-1583394838336-acd977736f90",{"Тип":"Накладные","ANC":"Нет","Автономность":"100 ч","Кодек":"SBC"},true,false],
+["Наушники","Audio-Technica","ATH-M50xBT2",79990,0,4.6,112,"photo-1583394838336-acd977736f90",{"Тип":"Накладные","ANC":"Нет","Автономность":"50 ч","Кодек":"LDAC"},false,false],
+
+// ===== ПЛАНШЕТЫ (15) =====
+["Планшеты","Apple","iPad Pro 12.9 M2 256 ГБ",649990,0,4.9,198,"photo-1544244015-0df4b3ffc6b0",{"Экран":"12.9\" Liquid Retina XDR","Процессор":"Apple M2","Память":"256 ГБ","Перо":"Apple Pencil 2"},false,true],
+["Планшеты","Apple","iPad Air 11 M2 128 ГБ",349990,0,4.8,234,"photo-1544244015-0df4b3ffc6b0",{"Экран":"11\" Liquid Retina","Процессор":"Apple M2","Память":"128 ГБ","Перо":"Apple Pencil Pro"},true,true],
+["Планшеты","Apple","iPad 10 64 ГБ",199990,229990,4.5,345,"photo-1544244015-0df4b3ffc6b0",{"Экран":"10.9\" Liquid Retina","Процессор":"A14 Bionic","Память":"64 ГБ","Перо":"Apple Pencil 1"},false,false],
+["Планшеты","Apple","iPad mini 6 64 ГБ",249990,0,4.6,189,"photo-1544244015-0df4b3ffc6b0",{"Экран":"8.3\" Liquid Retina","Процессор":"A15 Bionic","Память":"64 ГБ","Перо":"Apple Pencil 2"},false,false],
+["Планшеты","Samsung","Galaxy Tab S9 128 ГБ",329990,0,4.7,145,"photo-1544244015-0df4b3ffc6b0",{"Экран":"11\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 2","Память":"128 ГБ","Перо":"S Pen"},false,false],
+["Планшеты","Samsung","Galaxy Tab S9 Ultra 256 ГБ",549990,0,4.8,89,"photo-1544244015-0df4b3ffc6b0",{"Экран":"14.6\" AMOLED 120 Гц","Процессор":"Snapdragon 8 Gen 2","Память":"256 ГБ","Перо":"S Pen"},false,true],
+["Планшеты","Samsung","Galaxy Tab A9+ 64 ГБ",99990,119990,4.2,456,"photo-1544244015-0df4b3ffc6b0",{"Экран":"11\" IPS 90 Гц","Процессор":"Snapdragon 695","Память":"64 ГБ","Перо":"Нет"},false,false],
+["Планшеты","Xiaomi","Xiaomi Pad 6 128 ГБ",129990,149990,4.5,312,"photo-1544244015-0df4b3ffc6b0",{"Экран":"11\" IPS 144 Гц","Процессор":"Snapdragon 870","Память":"128 ГБ","Перо":"Xiaomi Pen"},false,true],
+["Планшеты","Xiaomi","Xiaomi Pad 6S Pro 256 ГБ",249990,0,4.6,123,"photo-1544244015-0df4b3ffc6b0",{"Экран":"12.4\" IPS 144 Гц","Процессор":"Snapdragon 8 Gen 2","Память":"256 ГБ","Перо":"Xiaomi Pen"},true,false],
+["Планшеты","Lenovo","Tab P12 128 ГБ",159990,0,4.4,89,"photo-1544244015-0df4b3ffc6b0",{"Экран":"12.7\" IPS 3K","Процессор":"Dimensity 7050","Память":"128 ГБ","Перо":"Lenovo Pen"},true,false],
+["Планшеты","Lenovo","Tab M11 64 ГБ",79990,0,4.0,234,"photo-1544244015-0df4b3ffc6b0",{"Экран":"11\" IPS 90 Гц","Процессор":"Helio G88","Память":"64 ГБ","Перо":"Lenovo Pen"},false,false],
+["Планшеты","Huawei","MatePad Pro 13.2 256 ГБ",349990,0,4.6,67,"photo-1544244015-0df4b3ffc6b0",{"Экран":"13.2\" OLED 144 Гц","Процессор":"Kirin 9000s","Память":"256 ГБ","Перо":"Huawei Pen"},true,false],
+["Планшеты","Microsoft","Surface Pro 9 i5/8/256",449990,0,4.5,56,"photo-1544244015-0df4b3ffc6b0",{"Экран":"13\" PixelSense touch","Процессор":"Intel Core i5-1235U","Память":"256 ГБ","ОС":"Windows 11"},false,false],
+["Планшеты","Realme","Pad 2 128 ГБ",99990,0,4.2,145,"photo-1544244015-0df4b3ffc6b0",{"Экран":"11.5\" IPS 120 Гц","Процессор":"Snapdragon 685","Память":"128 ГБ","Перо":"Нет"},false,false],
+["Планшеты","Honor","Pad 9 128 ГБ",89990,0,4.1,98,"photo-1544244015-0df4b3ffc6b0",{"Экран":"12.1\" IPS 120 Гц","Процессор":"Snapdragon 6 Gen 1","Память":"128 ГБ","Перо":"Honor Pen"},false,false],
+
+// ===== УМНЫЕ ЧАСЫ (15) =====
+["Умные часы","Apple","Apple Watch Ultra 2 49 мм",399990,0,4.9,167,"photo-1546868871-7041f2a55e12",{"Экран":"49 мм AMOLED","Защита":"100 м, MIL-STD","GPS":"Двойной","Автономность":"36 ч"},false,true],
+["Умные часы","Apple","Apple Watch Series 9 45 мм",219990,0,4.8,345,"photo-1546868871-7041f2a55e12",{"Экран":"45 мм AMOLED","Защита":"50 м","GPS":"Да","Автономность":"18 ч"},false,true],
+["Умные часы","Apple","Apple Watch SE 2 40 мм",119990,0,4.5,456,"photo-1546868871-7041f2a55e12",{"Экран":"40 мм Retina","Защита":"50 м","GPS":"Да","Автономность":"18 ч"},false,false],
+["Умные часы","Samsung","Galaxy Watch6 Classic 47 мм",149990,0,4.6,203,"photo-1523275335684-37898b6baf30",{"Экран":"1.5\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"40 ч"},false,false],
+["Умные часы","Samsung","Galaxy Watch6 44 мм",99990,119990,4.4,312,"photo-1523275335684-37898b6baf30",{"Экран":"1.5\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"40 ч"},false,false],
+["Умные часы","Garmin","Fenix 7 Sapphire Solar",449990,0,4.8,98,"photo-1523275335684-37898b6baf30",{"Экран":"1.3\" MIP","Защита":"10 ATM","GPS":"Мультисистемный","Автономность":"18 дней"},false,true],
+["Умные часы","Garmin","Forerunner 965",299990,0,4.7,67,"photo-1523275335684-37898b6baf30",{"Экран":"1.4\" AMOLED","Защита":"5 ATM","GPS":"Мультисистемный","Автономность":"23 дня"},true,false],
+["Умные часы","Garmin","Venu 3",179990,0,4.6,89,"photo-1523275335684-37898b6baf30",{"Экран":"1.4\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"14 дней"},false,false],
+["Умные часы","Google","Pixel Watch 2 41 мм",129990,0,4.4,134,"photo-1523275335684-37898b6baf30",{"Экран":"1.2\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"24 ч"},true,false],
+["Умные часы","Huawei","Watch GT 4 46 мм",89990,99990,4.5,267,"photo-1523275335684-37898b6baf30",{"Экран":"1.43\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"14 дней"},false,true],
+["Умные часы","Huawei","Watch 4 Pro",179990,0,4.5,123,"photo-1523275335684-37898b6baf30",{"Экран":"1.5\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"4 дня"},false,false],
+["Умные часы","Amazfit","GTR 4",69990,79990,4.3,456,"photo-1523275335684-37898b6baf30",{"Экран":"1.43\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"14 дней"},false,false],
+["Умные часы","Amazfit","T-Rex Ultra",129990,0,4.4,67,"photo-1523275335684-37898b6baf30",{"Экран":"1.39\" AMOLED","Защита":"10 ATM","GPS":"Да","Автономность":"20 дней"},true,false],
+["Умные часы","Xiaomi","Watch S3",39990,0,4.2,345,"photo-1523275335684-37898b6baf30",{"Экран":"1.43\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"15 дней"},false,false],
+["Умные часы","Fitbit","Sense 2",89990,0,4.3,178,"photo-1523275335684-37898b6baf30",{"Экран":"1.58\" AMOLED","Защита":"5 ATM","GPS":"Да","Автономность":"6 дней"},false,false],
+
+// ===== УМНЫЙ ДОМ (15) =====
+["Умный дом","Apple","HomePod 2",149990,0,4.6,87,"photo-1558002038-1055907df827",{"Тип":"Умная колонка","Голос":"Siri","Протокол":"Wi-Fi, Thread","Звук":"Пространственный"},false,false],
+["Умный дом","Apple","HomePod mini",49990,0,4.4,234,"photo-1558002038-1055907df827",{"Тип":"Умная колонка","Голос":"Siri","Протокол":"Wi-Fi, Thread","Звук":"360°"},false,false],
+["Умный дом","Xiaomi","Smart Speaker Pro",24990,0,4.4,432,"photo-1558002038-1055907df827",{"Тип":"Умная колонка","Голос":"Google Assistant","Протокол":"Wi-Fi, BT","Звук":"360°"},false,true],
+["Умный дом","Xiaomi","Smart Hub 2",19990,0,4.2,345,"photo-1558002038-1055907df827",{"Тип":"Хаб","Протокол":"Zigbee, Wi-Fi","Голос":"Нет"},false,false],
+["Умный дом","Roborock","S8 Pro Ultra",399990,0,4.8,156,"photo-1558618666-fcd25c85cd64",{"Тип":"Робот-пылесос","Мощность":"6000 Па","Автономность":"180 мин","База":"Самоочистка"},true,true],
+["Умный дом","Roborock","Q Revo",249990,0,4.6,234,"photo-1558618666-fcd25c85cd64",{"Тип":"Робот-пылесос","Мощность":"5500 Па","Автономность":"180 мин","База":"Самоочистка"},false,false],
+["Умный дом","Xiaomi","Robot Vacuum X10+",199990,0,4.5,345,"photo-1558618666-fcd25c85cd64",{"Тип":"Робот-пылесос","Мощность":"4000 Па","Автономность":"180 мин","База":"Самоочистка"},false,false],
+["Умный дом","Aqara","Hub M3",49990,0,4.5,78,"photo-1558002038-1055907df827",{"Тип":"Хаб","Протокол":"Zigbee, Thread, Wi-Fi","Голос":"Siri, Google, Alexa"},true,false],
+["Умный дом","Aqara","Door Lock A100",89990,0,4.4,123,"photo-1558002038-1055907df827",{"Тип":"Умный замок","Открытие":"Отпечаток, код, ключ","Протокол":"Zigbee, BT"},false,false],
+["Умный дом","Philips","Hue Bridge + 3 лампы",69990,0,4.7,234,"photo-1558002038-1055907df827",{"Тип":"Умный свет","Протокол":"Zigbee","Голос":"Все ассистенты","Лампы":"3 шт."},false,true],
+["Умный дом","Philips","Hue Play Light Bar",29990,0,4.5,167,"photo-1558002038-1055907df827",{"Тип":"Умный свет","Протокол":"Zigbee","Голос":"Все ассистенты"},false,false],
+["Умный дом","Yale","Smart Lock Assure 2",79990,0,4.3,89,"photo-1558002038-1055907df827",{"Тип":"Умный замок","Открытие":"Отпечаток, код, приложение","Протокол":"Wi-Fi, BT"},false,false],
+["Умный дом","Ring","Video Doorbell Pro 2",89990,0,4.4,198,"photo-1558002038-1055907df827",{"Тип":"Видеозвонок","Видео":"1536p HD","Ночное видение":"Да","Протокол":"Wi-Fi"},false,false],
+["Умный дом","SwitchBot","Hub 2",24990,0,4.2,234,"photo-1558002038-1055907df827",{"Тип":"Хаб","Протокол":"Wi-Fi, BT, Matter","Голос":"Все ассистенты"},true,false],
+["Умный дом","Nest","Hub 2nd Gen",69990,0,4.3,145,"photo-1558002038-1055907df827",{"Тип":"Умный дисплей","Голос":"Google Assistant","Протокол":"Wi-Fi, Thread"},false,false],
+
+// ===== АКСЕССУАРЫ (25) =====
+["Аксессуары","Apple","MagSafe Charger 15W",19990,0,4.6,345,"photo-1583863788434-e58a36330cf0",{"Тип":"Беспроводная зарядка","Мощность":"15 Вт","Совместимость":"iPhone 12+"},false,false],
+["Аксессуары","Apple","MagSafe Battery Pack",39990,0,4.3,234,"photo-1583863788434-e58a36330cf0",{"Тип":"Павербанк","Ёмкость":"1460 мАч","Совместимость":"iPhone 12+"},false,false],
+["Аксессуары","Apple","AirTag 4-pack",39990,0,4.7,567,"photo-1583863788434-e58a36330cf0",{"Тип":"Трекер","Дальность":"до 100 м","Защита":"IP67"},false,true],
+["Аксессуары","Anker","65W GaN Charger",14990,17990,4.7,567,"photo-1583863788434-e58a36330cf0",{"Тип":"Зарядка","Мощность":"65 Вт","Порты":"2×USB-C, 1×USB-A"},false,true],
+["Аксессуары","Anker","PowerCore 20000 мАч",24990,0,4.6,789,"photo-1583863788434-e58a36330cf0",{"Тип":"Павербанк","Ёмкость":"20000 мАч","Мощность":"30 Вт","Порты":"2×USB-C, 1×USB-A"},false,false],
+["Аксессуары","Anker","MagGo Wireless Charger",19990,0,4.4,234,"photo-1583863788434-e58a36330cf0",{"Тип":"Беспроводная зарядка","Мощность":"15 Вт","Совместимость":"MagSafe"},false,false],
+["Аксессуары","Xiaomi","Power Bank 20000 мАч",12990,0,4.5,789,"photo-1583863788434-e58a36330cf0",{"Тип":"Павербанк","Ёмкость":"20000 мАч","Мощность":"50 Вт","Порты":"2×USB-C"},false,false],
+["Аксессуары","Xiaomi","Mi 67W Charger",7990,9990,4.4,456,"photo-1583863788434-e58a36330cf0",{"Тип":"Зарядка","Мощность":"67 Вт","Порты":"1×USB-C, 1×USB-A"},false,false],
+["Аксессуары","Logitech","MX Master 3S",49990,0,4.8,234,"photo-1583863788434-e58a36330cf0",{"Тип":"Мышь","Подключение":"BT, Logi Bolt","DPI":"8000","Автономность":"70 дней"},false,true],
+["Аксессуары","Logitech","MX Keys S",59990,0,4.7,167,"photo-1583863788434-e58a36330cf0",{"Тип":"Клавиатура","Подключение":"BT, Logi Bolt","Подсветка":"Да","Автономность":"10 дней"},false,false],
+["Аксессуары","Logitech","C920 HD Pro",39990,0,4.5,345,"photo-1583863788434-e58a36330cf0",{"Тип":"Веб-камера","Разрешение":"1080p","Микрофон":"Стерео"},false,false],
+["Аксессуары","Samsung","T7 SSD 1 ТБ",59990,0,4.7,198,"photo-1583863788434-e58a36330cf0",{"Тип":"Внешний SSD","Объём":"1 ТБ","Скорость":"1050 МБ/с","Интерфейс":"USB 3.2"},false,false],
+["Аксессуары","Samsung","T9 SSD 2 ТБ",99990,0,4.8,89,"photo-1583863788434-e58a36330cf0",{"Тип":"Внешний SSD","Объём":"2 ТБ","Скорость":"2000 МБ/с","Интерфейс":"USB 3.2"},true,false],
+["Аксессуары","Elgato","Stream Deck MK.2",79990,0,4.6,112,"photo-1583863788434-e58a36330cf0",{"Тип":"Контроллер","Кнопки":"15 LCD","Подключение":"USB-C","Софт":"Stream Deck"},true,false],
+["Аксессуары","Elgato","Key Light Air",49990,0,4.4,67,"photo-1583863788434-e58a36330cf0",{"Тип":"Лампа","Мощность":"60 Вт","Цвет":"2900–7000K","Управление":"Приложение"},false,false],
+["Аксессуары","Blue","Yeti Mic",49990,0,4.5,234,"photo-1583863788434-e58a36330cf0",{"Тип":"Микрофон","Направленность":"Кардиоида","Подключение":"USB"},false,false],
+["Аксессуары","Rode","NT-USB Mini",39990,0,4.6,123,"photo-1583863788434-e58a36330cf0",{"Тип":"Микрофон","Направленность":"Кардиоида","Подключение":"USB-C"},false,false],
+["Аксессуары","Baseus","USB-C Hub 7-in-1",14990,0,4.3,456,"photo-1583863788434-e58a36330cf0",{"Тип":"Хаб","Порты":"HDMI, 3×USB, SD, TF, PD"},false,false],
+["Аксессуары","UGREEN","USB-C Hub 9-in-1",19990,0,4.4,345,"photo-1583863788434-e58a36330cf0",{"Тип":"Хаб","Порты":"HDMI, 4×USB, SD, TF, PD, Ethernet"},false,false],
+["Аксессуары","Belkin","BoostCharge Pro 3-in-1",39990,0,4.5,167,"photo-1583863788434-e58a36330cf0",{"Тип":"Зарядная станция","Мощность":"15 Вт","Для":"iPhone, Watch, AirPods"},false,false],
+["Аксессуары","JBL","Flip 6",49990,0,4.6,345,"photo-1583863788434-e58a36330cf0",{"Тип":"Портативная колонка","Мощность":"30 Вт","Защита":"IP67","Автономность":"12 ч"},false,false],
+["Аксессуары","JBL","Charge 5",79990,0,4.7,234,"photo-1583863788434-e58a36330cf0",{"Тип":"Портативная колонка","Мощность":"40 Вт","Защита":"IP67","Автономность":"20 ч"},false,false],
+["Аксессуары","Sony","SRS-XB100",24990,0,4.3,198,"photo-1583863788434-e58a36330cf0",{"Тип":"Портативная колонка","Мощность":"10 Вт","Защита":"IP67","Автономность":"16 ч"},false,false],
+["Аксессуары","Apple","AirPods Case Silicone",4990,0,4.2,567,"photo-1583863788434-e58a36330cf0",{"Тип":"Чехол","Совместимость":"AirPods Pro 2","Материал":"Силикон"},false,false],
+["Аксессуары","Spigen","iPhone 15 Pro Case",7990,0,4.6,890,"photo-1583863788434-e58a36330cf0",{"Тип":"Чехол","Совместимость":"iPhone 15 Pro","Материал":"TPU"},false,false],
+
+// ===== ТЕЛЕВИЗОРЫ (10) =====
+["Телевизоры","Samsung","OLED S90C 55\"",549990,0,4.7,89,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"55\"","Разрешение":"4K OLED","Частота":"120 Гц","Smart TV":"Tizen"},false,true],
+["Телевизоры","Samsung","Neo QLED QN90C 65\"",749990,0,4.8,67,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"65\"","Разрешение":"4K Neo QLED","Частота":"120 Гц","Smart TV":"Tizen"},false,true],
+["Телевизоры","Samsung","Crystal UHD CU8000 55\"",199990,229990,4.4,234,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"55\"","Разрешение":"4K LED","Частота":"60 Гц","Smart TV":"Tizen"},false,false],
+["Телевизоры","LG","OLED C3 55\"",649990,0,4.8,123,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"55\"","Разрешение":"4K OLED","Частота":"120 Гц","Smart TV":"webOS"},false,true],
+["Телевизоры","LG","OLED G3 65\"",999990,0,4.9,67,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"65\"","Разрешение":"4K OLED evo","Частота":"120 Гц","Smart TV":"webOS"},true,false],
+["Телевизоры","LG","NanoCell 75\"",299990,349990,4.3,89,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"75\"","Разрешение":"4K NanoCell","Частота":"60 Гц","Smart TV":"webOS"},false,false],
+["Телевизоры","Sony","Bravia XR A80L 55\"",549990,0,4.7,76,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"55\"","Разрешение":"4K OLED","Частота":"120 Гц","Smart TV":"Google TV"},false,false],
+["Телевизоры","Sony","Bravia X90L 65\"",449990,0,4.6,56,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"65\"","Разрешение":"4K LED","Частота":"120 Гц","Smart TV":"Google TV"},false,false],
+["Телевизоры","Xiaomi","TV Q2 55\"",159990,179990,4.2,345,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"55\"","Разрешение":"4K QLED","Частота":"60 Гц","Smart TV":"Android TV"},false,false],
+["Телевизоры","Hisense","E7KQ 55\"",129990,149990,4.1,198,"photo-1593359677879-a4bb92f829d1",{"Диагональ":"55\"","Разрешение":"4K QLED","Частота":"60 Гц","Smart TV":"VIDAA"},false,false],
+
+// ===== КОНСОЛИ (10) =====
+["Консоли","Sony","PlayStation 5 Slim",249990,0,4.9,456,"photo-1606144042614-b2417e99c4e3",{"Тип":"Игровая консоль","Память":"1 ТБ SSD","Разрешение":"до 8K","Привод":"Blu-ray"},false,true],
+["Консоли","Sony","PlayStation 5 Digital",199990,0,4.8,345,"photo-1606144042614-b2417e99c4e3",{"Тип":"Игровая консоль","Память":"1 ТБ SSD","Разрешение":"до 8K","Привод":"Нет"},false,true],
+["Консоли","Sony","PS5 Pro",349990,0,4.9,123,"photo-1606144042614-b2417e99c4e3",{"Тип":"Игровая консоль","Память":"2 ТБ SSD","Разрешение":"до 8K","Привод":"Blu-ray"},true,true],
+["Консоли","Microsoft","Xbox Series X 1 ТБ",219990,0,4.8,234,"photo-1606144042614-b2417e99c4e3",{"Тип":"Игровая консоль","Память":"1 ТБ SSD","Разрешение":"до 8K","Привод":"Blu-ray"},false,false],
+["Консоли","Microsoft","Xbox Series S 512 ГБ",149990,0,4.6,345,"photo-1606144042614-b2417e99c4e3",{"Тип":"Игровая консоль","Память":"512 ГБ SSD","Разрешение":"до 1440p","Привод":"Нет"},false,false],
+["Консоли","Nintendo","Switch OLED",149990,0,4.7,567,"photo-1606144042614-b2417e99c4e3",{"Тип":"Гибридная консоль","Память":"64 ГБ","Экран":"7\" OLED","Режимы":"Портативный, ТВ"},false,true],
+["Консоли","Nintendo","Switch Lite",89990,0,4.4,345,"photo-1606144042614-b2417e99c4e3",{"Тип":"Портативная консоль","Память":"32 ГБ","Экран":"5.5\" LCD","Режимы":"Портативный"},false,false],
+["Консоли","Valve","Steam Deck OLED 512 ГБ",249990,0,4.8,123,"photo-1606144042614-b2417e99c4e3",{"Тип":"Портативный ПК","Память":"512 ГБ SSD","Экран":"7.4\" OLED","ОС":"SteamOS"},true,true],
+["Консоли","Asus","ROG Ally Z1 Extreme",249990,0,4.6,89,"photo-1606144042614-b2417e99c4e3",{"Тип":"Портативный ПК","Память":"512 ГБ SSD","Экран":"7\" IPS 120 Гц","ОС":"Windows 11"},false,false],
+["Консоли","Lenovo","Legion Go 512 ГБ",299990,0,4.5,67,"photo-1606144042614-b2417e99c4e3",{"Тип":"Портативный ПК","Память":"512 ГБ SSD","Экран":"8.8\" QHD+","ОС":"Windows 11"},true,false]
+];
+
+// ===== ГЕНЕРАЦИЯ ТОВАРОВ С ОТЗЫВАМИ =====
+const IMG_MAP = {
+"Смартфоны":"photo-1592750475338-74b7b21085ab","Ноутбуки":"photo-1517336714731-489689fd1ca8","Наушники":"photo-1505740420928-5e560c06d30e","Планшеты":"photo-1544244015-0df4b3ffc6b0","Умные часы":"photo-1546868871-7041f2a55e12","Умный дом":"photo-1558002038-1055907df827","Аксессуары":"photo-1583863788434-e58a36330cf0","Телевизоры":"photo-1593359677879-a4bb92f829d1","Консоли":"photo-1606144042614-b2417e99c4e3"
+};
+const REVIEW_NAMES = ["Алексей К.","Мария С.","Дмитрий В.","Айгуль Н.","Ерлан Т.","Ольга П.","Нурлан А.","Айна М.","Сергей Р.","Динара Ж.","Тимур Б.","Елена Ф."];
+const REVIEW_TEXTS = [
+"Отличный товар, пользуюсь месяц — всё работает как надо.",
+"Качество супер, доставили за 2 часа. Рекомендую!",
+"Хорошо за свои деньги. Есть мелкие недочёты, но в целом доволен.",
+"Брал в подарок — все в восторге. Упаковка оригинальная.",
+"Работает отлично, батарея держит долго. Покупкой доволен.",
+"Пришло быстро, всё соответствует описанию. Продавцу спасибо.",
+"Пользуюсь неделю, полёт нормальный. Качество сборки на высоте.",
+"За эти деньги — лучший вариант. Сравнивал с конкурентами.",
+"Доставили в день заказа. Всё проверили при мне. Молодцы!",
+"Отличное соотношение цены и качества. Буду брать ещё."
+];
+
+const products = RAW.map((r, idx) => {
+  const [cat,brand,name,price,oldPrice,rating,reviewsCount,imgId,specs,isNew,isHit] = r;
+  const reviews = [];
+  const rc = 5 + (idx % 6); // 5-10 отзывов
+  for (let i = 0; i < rc; i++) {
+    reviews.push({
+      name: REVIEW_NAMES[(idx * 3 + i) % REVIEW_NAMES.length],
+      stars: Math.max(3, 5 - ((idx + i) % 3)),
+      text: REVIEW_TEXTS[(idx * 2 + i) % REVIEW_TEXTS.length],
+      date: `2026-0${(i % 9) + 1}-${String(10 + (i % 18)).padStart(2,'0')}`
+    });
+  }
+  return {
+    id: idx + 1, cat, brand, name, price, oldPrice: oldPrice || null,
+    rating, reviewsCount, img: `https://images.unsplash.com/${imgId}?w=400&h=400&fit=crop&auto=format`,
+    specs, reviews, isNew: !!isNew, isHit: !!isHit, isSale: !!oldPrice,
+    desc: `${name} от ${brand}. Официальная гарантия, доставка по городу за 2 часа. В наличии в магазине TechNova. Доступна рассрочка 0-0-12.`
+  };
+});
+
+// ===== СОСТОЯНИЕ =====
+let cart = {};
+let favs = new Set();
+let currentCat = "Все";
+let searchQuery = "";
+let sortBy = "pop";
+let onlyFavs = false;
+let currentUser = null;
+let userAddresses = [];
+let orderHistory = [];
+let installmentMonths = 12;
+let currentDelivery = "d";
+let currentPayment = "card";
+
+// ===== УТИЛИТЫ =====
+const $ = id => document.getElementById(id);
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+const stars = r => "★".repeat(Math.round(r)) + "☆".repeat(5 - Math.round(r));
+// ===== КАТЕГОРИИ =====
+function renderCats() {
+  $("cats").innerHTML = CATS.map(c =>
+    `<button class="${c === currentCat ? "on" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+}
+
+// ===== ФИЛЬТРАЦИЯ =====
+function getFiltered() {
+  let list = products.slice();
+  if (currentCat !== "Все") list = list.filter(p => p.cat === currentCat);
+  if (onlyFavs) list = list.filter(p => favs.has(p.id));
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.cat.toLowerCase().includes(q)
+    );
+  }
+  switch (sortBy) {
+    case "price-asc": list.sort((a, b) => a.price - b.price); break;
+    case "price-desc": list.sort((a, b) => b.price - a.price); break;
+    case "rating": list.sort((a, b) => b.rating - a.rating); break;
+    case "new": list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)); break;
+    default: list.sort((a, b) => (b.isHit ? 1 : 0) - (a.isHit ? 1 : 0) || b.reviewsCount - a.reviewsCount);
+  }
+  return list;
+}
+
+// ===== СЕТКА =====
+function renderGrid() {
+  const list = getFiltered();
+  $("count").textContent = `(${list.length} товаров)`;
+  if (!list.length) {
+    $("grid").innerHTML = "";
+    $("empty").hidden = false;
+    return;
+  }
+  $("empty").hidden = true;
+  $("grid").innerHTML = list.map(p => `
+    <div class="card" data-id="${p.id}">
+      <div class="card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="card-badges">
+          ${p.isNew ? '<span class="cbadge new">Новинка</span>' : ""}
+          ${p.isHit ? '<span class="cbadge hit">Хит</span>' : ""}
+          ${p.isSale ? '<span class="cbadge sale">Скидка</span>' : ""}
+        </div>
+        <button class="card-fav ${favs.has(p.id) ? "on" : ""}" data-fav="${p.id}" aria-label="В избранное">${favs.has(p.id) ? "❤️" : "🤍"}</button>
+      </div>
+      <div class="card-body">
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-title">${p.name}</div>
+        <div class="card-rating"><span class="stars">${stars(p.rating)}</span><span>${p.rating} (${p.reviewsCount})</span></div>
+        <div class="card-price">
+          <span class="price">${fmt(p.price)}</span>
+          ${p.oldPrice ? `<span class="price-old">${fmt(p.oldPrice)}</span>` : ""}
+          <span class="monthly">от ${fmt(Math.round(p.price / 12))}/мес × 12</span>
+        </div>
+        <button class="card-btn" data-add="${p.id}">В корзину</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ===== МОДАЛКА ТОВАРА =====
+function openProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const avg = p.reviews.reduce((s, r) => s + r.stars, 0) / p.reviews.length;
+  $("productModalBody").innerHTML = `
+    <div class="pd-grid">
+      <div class="pd-img"><img src="${p.img}" alt="${p.name}"></div>
+      <div class="pd-info">
+        <div class="pd-brand">${p.brand} · ${p.cat}</div>
+        <h2>${p.name}</h2>
+        <div class="pd-rating"><span class="stars">${stars(p.rating)}</span><span>${p.rating} · ${p.reviewsCount} отзывов</span></div>
+        <div class="pd-price"><span class="price">${fmt(p.price)}</span>${p.oldPrice ? `<span class="price-old">${fmt(p.oldPrice)}</span>` : ""}</div>
+        <div class="pd-monthly">Рассрочка 0-0-12: <b>${fmt(p.price / 12)}/мес</b></div>
+        <p class="pd-desc">${p.desc}</p>
+        <div class="pd-specs"><h3>Характеристики</h3>${Object.entries(p.specs).map(([k, v]) => `<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join("")}</div>
+        <div class="pd-actions">
+          <button class="btn-add" data-add="${p.id}">В корзину — ${fmt(p.price)}</button>
+          <button class="btn-fav" data-fav="${p.id}">${favs.has(p.id) ? "❤️" : "🤍"}</button>
+        </div>
+      </div>
+    </div>
+    <div class="reviews">
+      <h3>Отзывы (${p.reviews.length})</h3>
+      <div class="reviews-summary">
+        <div class="big-num">${avg.toFixed(1)}</div>
+        <div class="info-block">
+          <div class="stars">${stars(avg)}</div>
+          <p>На основе ${p.reviews.length} отзывов</p>
+        </div>
+      </div>
+      ${p.reviews.map(r => `
+        <div class="review">
+          <div class="review-head">
+            <span class="review-name">${r.name}</span>
+            <span class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+          </div>
+          <div class="review-text">${r.text}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  $("productModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+// ===== КОРЗИНА =====
+function renderCart() {
+  const ids = Object.keys(cart);
+  const badge = $("cartBadge");
+  const totalQty = ids.reduce((s, id) => s + cart[id], 0);
+  badge.hidden = totalQty === 0;
+  badge.textContent = totalQty;
+  if (!ids.length) {
+    $("cartItems").innerHTML = `<div class="cart-empty"><div class="big">🛒</div><p>Корзина пуста</p></div>`;
+    $("cartFoot").style.display = "none";
+    return;
+  }
+  $("cartFoot").style.display = "block";
+  let total = 0;
+  $("cartItems").innerHTML = ids.map(id => {
+    const p = products.find(x => x.id == id);
+    total += p.price * cart[id];
+    return `<div class="cart-item">
+      <div class="cart-item-img"><img src="${p.img}" alt=""></div>
+      <div class="cart-item-info">
+        <div class="cart-item-title">${p.name}</div>
+        <div class="cart-item-price">${fmt(p.price)}</div>
+        <div class="cart-qty">
+          <button data-qty="${id}" data-d="-1">−</button>
+          <span>${cart[id]}</span>
+          <button data-qty="${id}" data-d="1">+</button>
+          <button class="cart-remove" data-remove="${id}">Удалить</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  $("cartTotal").textContent = fmt(total);
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+  showToast("Добавлено в корзину ✓");
+  if (navigator.vibrate) navigator.vibrate(15);
+}
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+// ===== ОТКРЫТИЕ/ЗАКРЫТИЕ МОДАЛОК =====
+function closeAllModals() {
+  document.querySelectorAll(".modal.open").forEach(m => m.classList.remove("open"));
+  document.body.style.overflow = "";
+}
+
+// ===== СОБЫТИЯ: КАТАЛОГ =====
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  currentCat = b.dataset.cat;
+  renderCats();
+  renderGrid();
+});
+
+$("search").addEventListener("input", e => {
+  searchQuery = e.target.value.trim();
+  renderGrid();
+});
+
+$("sort").addEventListener("change", e => {
+  sortBy = e.target.value;
+  renderGrid();
+});
+
+$("favFilter").addEventListener("click", () => {
+  onlyFavs = !onlyFavs;
+  $("favFilter").classList.toggle("on", onlyFavs);
+  renderGrid();
+});
+
+// ===== СОБЫТИЯ: СЕТКА =====
+$("grid").addEventListener("click", e => {
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn) {
+    e.stopPropagation();
+    const id = +favBtn.dataset.fav;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    renderGrid();
+    return;
+  }
+  const addBtn = e.target.closest("[data-add]");
+  if (addBtn) {
+    e.stopPropagation();
+    addToCart(+addBtn.dataset.add);
+    return;
+  }
+  const card = e.target.closest(".card");
+  if (card) openProduct(+card.dataset.id);
+});
+
+// ===== МОДАЛКА ТОВАРА: СОБЫТИЯ =====
+$("productModalClose").addEventListener("click", closeAllModals);
+$("productModal").addEventListener("click", e => {
+  if (e.target === $("productModal")) closeAllModals();
+});
+$("productModalBody").addEventListener("click", e => {
+  const addBtn = e.target.closest("[data-add]");
+  if (addBtn) { addToCart(+addBtn.dataset.add); return; }
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn) {
+    const id = +favBtn.dataset.fav;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    openProduct(id); // перерисовать
+  }
+});
+
+// ===== КОРЗИНА: СОБЫТИЯ =====
+$("cartBtn").addEventListener("click", () => {
+  $("cartPanel").classList.add("open");
+  $("cartOverlay").classList.add("open");
+});
+$("cartClose").addEventListener("click", () => {
+  $("cartPanel").classList.remove("open");
+  $("cartOverlay").classList.remove("open");
+});
+$("cartOverlay").addEventListener("click", () => {
+  $("cartPanel").classList.remove("open");
+  $("cartOverlay").classList.remove("open");
+});
+$("cartItems").addEventListener("click", e => {
+  const q = e.target.closest("[data-qty]");
+  if (q) {
+    const id = q.dataset.qty;
+    cart[id] += +q.dataset.d;
+    if (cart[id] <= 0) delete cart[id];
+    renderCart();
+    return;
+  }
+  const r = e.target.closest("[data-remove]");
+  if (r) {
+    delete cart[r.dataset.remove];
+    renderCart();
+  }
+});
+
+// ===== СТАРТ =====
+renderCats();
+renderGrid();
+renderCart();
+// ===== ОФОРМЛЕНИЕ ЗАКАЗА =====
+function updateCheckoutSummary() {
+  const ids = Object.keys(cart);
+  let subtotal = 0;
+  ids.forEach(id => {
+    const p = products.find(x => x.id == id);
+    subtotal += p.price * cart[id];
+  });
+  const delivery = currentDelivery === "d" ? (subtotal >= 30000 ? 0 : 1500) : 0;
+  const total = subtotal + delivery;
+  $("coSubtotal").textContent = fmt(subtotal);
+  $("coDelivery").textContent = delivery === 0 ? "Бесплатно" : fmt(delivery);
+  $("coDiscount").textContent = "0 ₸";
+  $("coTotal").textContent = fmt(total);
+  // рассрочка
+  if (currentPayment === "installment") {
+    $("instMonthly").textContent = fmt(total / installmentMonths);
+  }
+  return { subtotal, delivery, total };
+}
+
+function openCheckout() {
+  if (!Object.keys(cart).length) { showToast("Корзина пуста"); return; }
+  if (currentUser) {
+    $("coName").value = currentUser.name || "";
+    $("coPhone").value = currentUser.phone || "+7 ";
+  }
+  $("cartPanel").classList.remove("open");
+  $("cartOverlay").classList.remove("open");
+  $("checkoutModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  updateCheckoutSummary();
+}
+
+$("checkoutBtn").addEventListener("click", openCheckout);
+$("checkoutClose").addEventListener("click", closeAllModals);
+$("checkoutModal").addEventListener("click", e => {
+  if (e.target === $("checkoutModal")) closeAllModals();
+});
+
+// Выбор доставки
+document.querySelectorAll("[data-del]").forEach(opt => {
+  opt.addEventListener("click", () => {
+    document.querySelectorAll("[data-del]").forEach(o => o.classList.remove("on"));
+    opt.classList.add("on");
+    currentDelivery = opt.dataset.del;
+    $("addressSection").hidden = currentDelivery !== "d";
+    updateCheckoutSummary();
+  });
+});
+
+// Выбор оплаты
+document.querySelectorAll("[data-pay]").forEach(opt => {
+  opt.addEventListener("click", () => {
+    document.querySelectorAll("[data-pay]").forEach(o => o.classList.remove("on"));
+    opt.classList.add("on");
+    currentPayment = opt.dataset.pay;
+    $("installmentBox").hidden = currentPayment !== "installment";
+    updateCheckoutSummary();
+  });
+});
+
+// Выбор срока рассрочки
+document.querySelectorAll("#instMonths button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#instMonths button").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    installmentMonths = +btn.dataset.m;
+    updateCheckoutSummary();
+  });
+});
+
+// Отправка заказа
+$("coSubmit").addEventListener("click", () => {
+  const name = $("coName").value.trim();
+  const phone = $("coPhone").value.replace(/\D/g, "");
+  const address = $("coAddress").value.trim();
+  const err = $("coErr");
+  if (!name) { err.textContent = "Введите имя"; return; }
+  if (phone.length < 11) { err.textContent = "Введите корректный телефон (+7 XXX XXX XX XX)"; return; }
+  if (currentDelivery === "d" && !address) { err.textContent = "Введите адрес доставки"; return; }
+  err.textContent = "";
+  const { total } = updateCheckoutSummary();
+  const orderId = "TN-" + Date.now().toString().slice(-6);
+  const order = {
+    id: orderId,
+    date: new Date().toISOString().slice(0, 10),
+    items: Object.keys(cart).map(id => {
+      const p = products.find(x => x.id == id);
+      return { name: p.name, qty: cart[id], price: p.price };
+    }),
+    total,
+    delivery: currentDelivery,
+    payment: currentPayment,
+    address: currentDelivery === "d" ? address : "Самовывоз: ТЦ Nova, Абая 150",
+    status: "Новый"
+  };
+  orderHistory.unshift(order);
+  if (currentUser) saveUserData();
+  // показать успех
+  $("successOrderId").textContent = "#" + orderId;
+  $("checkoutModal").classList.remove("open");
+  $("successModal").classList.add("open");
+  cart = {};
+  renderCart();
+});
+
+$("successClose").addEventListener("click", () => {
+  closeAllModals();
+  renderGrid();
+});
+
+// ===== АККАУНТ =====
+function loadUserData() {
+  try {
+    currentUser = JSON.parse(localStorage.getItem("tn_user") || "null");
+    userAddresses = JSON.parse(localStorage.getItem("tn_addr") || "[]");
+    orderHistory = JSON.parse(localStorage.getItem("tn_orders") || "[]");
+  } catch (e) { currentUser = null; }
+}
+function saveUserData() {
+  try {
+    localStorage.setItem("tn_user", JSON.stringify(currentUser));
+    localStorage.setItem("tn_addr", JSON.stringify(userAddresses));
+    localStorage.setItem("tn_orders", JSON.stringify(orderHistory));
+  } catch (e) {}
+}
+
+function renderAccount() {
+  const body = $("accountBody");
+  if (!currentUser) {
+    body.innerHTML = `
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:1.3rem;margin-bottom:16px;padding-top:16px">Вход и регистрация</h2>
+      <div class="auth-tabs">
+        <button class="on" id="tabLogin">Вход</button>
+        <button id="tabReg">Регистрация</button>
+      </div>
+      <div class="auth-form" id="authForm"></div>
+    `;
+    renderLoginForm();
+    $("tabLogin").onclick = () => {
+      $("tabLogin").classList.add("on");
+      $("tabReg").classList.remove("on");
+      renderLoginForm();
+    };
+    $("tabReg").onclick = () => {
+      $("tabReg").classList.add("on");
+      $("tabLogin").classList.remove("on");
+      renderRegForm();
+    };
+  } else {
+    body.innerHTML = `
+      <div style="padding-top:16px">
+        <div class="profile-head">
+          <div class="profile-avatar">${currentUser.name.charAt(0).toUpperCase()}</div>
+          <div class="profile-info">
+            <h3>${currentUser.name}</h3>
+            <p>${currentUser.phone}</p>
+            ${currentUser.email ? `<p>${currentUser.email}</p>` : ""}
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button id="openAddresses">📍 Мои адреса (${userAddresses.length})</button>
+          <button id="logoutBtn" style="color:var(--red)">Выйти</button>
+        </div>
+        <div class="order-history" style="margin-top:24px">
+          <h3>История заказов (${orderHistory.length})</h3>
+          ${orderHistory.length ? orderHistory.map(o => `
+            <div class="order-item">
+              <div class="order-item-head">
+                <span class="order-item-id">#${o.id}</span>
+                <span class="order-item-status ${o.status === 'Доставлен' ? 'delivered' : ''}">${o.status}</span>
+              </div>
+              <div class="order-item-meta">
+                ${o.date} · ${o.items.length} товаров<br>
+                ${o.address}
+              </div>
+              <div class="order-item-total">${fmt(o.total)}</div>
+            </div>
+          `).join("") : `<div class="no-orders"><div class="big">📦</div><p>Пока нет заказов</p></div>`}
+        </div>
+      </div>
+    `;
+    $("openAddresses").onclick = () => { closeAllModals(); openAddresses(); };
+    $("logoutBtn").onclick = () => {
+      currentUser = null;
+      saveUserData();
+      renderAccount();
+      showToast("Вы вышли из аккаунта");
+    };
+  }
+}
+
+function renderLoginForm() {
+  $("authForm").innerHTML = `
+    <div class="form-group"><label>Телефон</label><input id="loginPhone" type="tel" placeholder="+7 777 123 45 67" value="+7 "></div>
+    <div class="form-group"><label>Пароль</label><input id="loginPass" type="password" placeholder="••••••"></div>
+    <button class="btn btn-primary btn-block" id="doLogin">Войти</button>
+    <p class="auth-switch">Нет аккаунта? <button id="switchReg">Зарегистрироваться</button></p>
+  `;
+  $("doLogin").onclick = () => {
+    const phone = $("loginPhone").value.replace(/\D/g, "");
+    const pass = $("loginPass").value;
+    if (phone.length < 11 || pass.length < 4) { showToast("Введите телефон и пароль (мин. 4 символа)"); return; }
+    const saved = JSON.parse(localStorage.getItem("tn_users_db") || "{}");
+    if (!saved[phone]) { showToast("Пользователь не найден. Зарегистрируйтесь."); return; }
+    if (saved[phone].pass !== pass) { showToast("Неверный пароль"); return; }
+    currentUser = { name: saved[phone].name, phone: "+" + phone, email: saved[phone].email };
+    saveUserData();
+    renderAccount();
+    showToast("Добро пожаловать, " + currentUser.name + "!");
+  };
+  $("switchReg").onclick = () => { $("tabReg").click(); };
+}
+
+function renderRegForm() {
+  $("authForm").innerHTML = `
+    <div class="form-group"><label>Имя</label><input id="regName" placeholder="Данияр"></div>
+    <div class="form-group"><label>Телефон</label><input id="regPhone" type="tel" placeholder="+7 777 123 45 67" value="+7 "></div>
+    <div class="form-group"><label>Email (необязательно)</label><input id="regEmail" type="email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Пароль (мин. 4 символа)</label><input id="regPass" type="password"></div>
+    <button class="btn btn-primary btn-block" id="doReg">Зарегистрироваться</button>
+    <p class="auth-switch">Уже есть аккаунт? <button id="switchLogin">Войти</button></p>
+  `;
+  $("doReg").onclick = () => {
+    const name = $("regName").value.trim();
+    const phone = $("regPhone").value.replace(/\D/g, "");
+    const email = $("regEmail").value.trim();
+    const pass = $("regPass").value;
+    if (!name || phone.length < 11 || pass.length < 4) { showToast("Заполните все поля"); return; }
+    const saved = JSON.parse(localStorage.getItem("tn_users_db") || "{}");
+    if (saved[phone]) { showToast("Этот номер уже зарегистрирован"); return; }
+    saved[phone] = { name, pass, email };
+    localStorage.setItem("tn_users_db", JSON.stringify(saved));
+    currentUser = { name, phone: "+" + phone, email };
+    saveUserData();
+    renderAccount();
+    showToast("Аккаунт создан!");
+  };
+  $("switchLogin").onclick = () => { $("tabLogin").click(); };
+}
+
+$("accountBtn").addEventListener("click", () => {
+  renderAccount();
+  $("accountModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+});
+$("accountClose").addEventListener("click", closeAllModals);
+$("accountModal").addEventListener("click", e => {
+  if (e.target === $("accountModal")) closeAllModals();
+});
+
+// ===== АДРЕСА =====
+function renderAddresses() {
+  $("addressesList").innerHTML = userAddresses.length ? userAddresses.map((a, i) => `
+    <div class="addr-item">
+      <div class="ic">📍</div>
+      <div class="addr-item-info">
+        <b>${a.label}</b>
+        <p>${a.full}</p>
+      </div>
+      <div class="addr-item-actions">
+        <button data-del-addr="${i}">🗑</button>
+      </div>
+    </div>
+  `).join("") : `<p style="color:var(--muted);font-size:.85rem;margin-bottom:16px">Нет сохранённых адресов</p>`;
+  document.querySelectorAll("[data-del-addr]").forEach(b => {
+    b.onclick = () => {
+      userAddresses.splice(+b.dataset.delAddr, 1);
+      saveUserData();
+      renderAddresses();
+    };
+  });
+}
+
+function openAddresses() {
+  renderAddresses();
+  $("addressesModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+$("addressesClose").addEventListener("click", closeAllModals);
+$("addressesModal").addEventListener("click", e => {
+  if (e.target === $("addressesModal")) closeAllModals();
+});
+$("addrSave").addEventListener("click", () => {
+  const label = $("addrLabel").value.trim();
+  const full = $("addrFull").value.trim();
+  if (!label || !full) { showToast("Заполните название и адрес"); return; }
+  userAddresses.push({ label, full });
+  saveUserData();
+  $("addrLabel").value = "";
+  $("addrFull").value = "";
+  renderAddresses();
+  showToast("Адрес сохранён");
+});
+
+// ===== ИИ-ЧАТ =====
+const AI_RESPONSES = [
+  { keys: ["доставк","привез","курьер","когда"], text: "🚚 Доставка по Алматы — от 2 часов. Бесплатно при заказе от 30 000 ₸, иначе 1 500 ₸. По Казахстану — 1–3 дня." },
+  { keys: ["гарант","сломал","ремонт","возврат"], text: "🛡️ Гарантия 12–24 месяца. Возврат в течение 14 дней без вопросов, если товар не использовался." },
+  { keys: ["оплат","карт","налич","kaspi","каспи"], text: "💳 Оплата: наличные, карта онлайн, Kaspi QR, рассрочка 0-0-12 без переплат." },
+  { keys: ["рассрочк","кредит","0-0-12"], text: "📅 Рассрочка 0-0-12: без первоначального взноса и переплат. Одобрение за 1 минуту онлайн." },
+  { keys: ["адрес","где","магазин","находит"], text: "📍 Мы в ТЦ «Nova», ул. Абая 150, 2 этаж. Ежедневно 10:00–22:00." },
+  { keys: ["телефон","позвон","номер","связат"], text: "📞 Поддержка: +7 777 123 45 67. Круглосуточно." },
+  { keys: ["скидк","акци","промокод","дешевл"], text: "🏷️ Сейчас действуют скидки на выделенные товары. Промокод NOVA10 даёт −10% на первый заказ." },
+  { keys: ["iphone","айфон","apple"], text: "📱 В наличии iPhone 15 Pro, 15 Pro Max, iPhone 14, iPhone 13. Все с официальной гарантией Apple." },
+  { keys: ["samsung","самсунг","galaxy"], text: "📱 Samsung: Galaxy S24 Ultra, S24+, S24, A55, A35. Открой категорию «Смартфоны»." },
+  { keys: ["наушник","airpods","sony","bose"], text: "🎧 В наличии AirPods Pro 2, Sony WH-1000XM5, Bose QC Ultra, Galaxy Buds3 Pro, Nothing Ear." },
+  { keys: ["ноутбук","macbook","ноут"], text: "💻 Ноутбуки: MacBook Air M3, MacBook Pro 14, XPS 15, ThinkPad X1, Zenbook 14 и другие." },
+  { keys: ["телевизор","tv","oled"], text: "📺 Телевизоры: Samsung OLED S90C, LG OLED C3, Sony Bravia A80L. Диагонали 55–75\"." },
+  { keys: ["консол","playstation","xbox","switch"], text: "🎮 Консоли: PS5 Slim, Xbox Series X, Nintendo Switch OLED, Steam Deck OLED." },
+  { keys: ["привет","здравств","салам","hello"], text: "Привет! 👋 Я Nova AI — помощник TechNova. Спроси про доставку, гарантию, оплату, рассрочку или товары." },
+  { keys: ["спасибо","благодар","круто"], text: "Всегда рад помочь! 😊 Если что-то ещё нужно — пиши." }
+];
+function aiReply(text) {
+  const q = text.toLowerCase();
+  for (const r of AI_RESPONSES) {
+    if (r.keys.some(k => q.includes(k))) return r.text;
+  }
+  return "🤔 Не совсем понял. Я расскажу про: доставку, гарантию, оплату, рассрочку, адрес, товары. Или позвони: +7 777 123 45 67";
+}
+function addMsg(text, who) {
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;
+  $("aiMessages").appendChild(d);
+  $("aiMessages").scrollTop = $("aiMessages").scrollHeight;
+}
+function sendAI() {
+  const inp = $("aiInput");
+  const v = inp.value.trim();
+  if (!v) return;
+  addMsg(v, "user");
+  inp.value = "";
+  setTimeout(() => addMsg(aiReply(v), "bot"), 400);
+}
+$("aiBtn").addEventListener("click", () => {
+  $("aiPanel").classList.toggle("open");
+  if (!$("aiMessages").children.length) addMsg("Привет! 👋 Я Nova AI. Спроси про доставку, гарантию, оплату, рассрочку или товары.", "bot");
+});
+$("aiClose").addEventListener("click", () => $("aiPanel").classList.remove("open"));
+$("aiSend").addEventListener("click", sendAI);
+$("aiInput").addEventListener("keydown", e => { if (e.key === "Enter") sendAI(); });
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+loadUserData();
+renderCats();
+renderGrid();
+renderCart();
+// ===== ТРЕКЕР ДОСТАВКИ =====
+function startTracking(orderId) {
+  const order = orderHistory.find(o => o.id === orderId);
+  if (!order) return;
+  order.progress = 0; // 0-25-50-75-100
+  order.status = "Принят";
+  saveUserData();
+  renderAccount();
+  
+  if (window[`track_${orderId}`]) clearInterval(window[`track_${orderId}`]);
+  
+  window[`track_${orderId}`] = setInterval(() => {
+    const o = orderHistory.find(x => x.id === orderId);
+    if (!o || o.progress >= 100) {
+      clearInterval(window[`track_${orderId}`]);
+      return;
+    }
+    o.progress += 25;
+    if (o.progress === 25) o.status = "Собирается";
+    if (o.progress === 50) o.status = "В пути";
+    if (o.progress === 75) o.status = "Курьер рядом";
+    if (o.progress === 100) o.status = "Доставлен";
+    saveUserData();
+    
+    // Обновляем только трекер, если мы в профиле
+    const trackerEl = document.getElementById(`tracker_${orderId}`);
+    if (trackerEl) updateTrackerUI(orderId);
+  }, 10000); // каждые 10 секунд (для демо). В реальности — часы.
+}
+
+function updateTrackerUI(orderId) {
+  const o = orderHistory.find(x => x.id === orderId);
+  if (!o) return;
+  const el = document.getElementById(`tracker_${orderId}`);
+  if (!el) return;
+  
+  const steps = [
+    { l: "Принят", p: 0 },
+    { l: "Собирается", p: 25 },
+    { l: "В пути", p: 50 },
+    { l: "Доставлен", p: 100 }
+  ];
+  
+  let html = `<div class="tracker-steps">
+    <div class="tracker-progress" style="width:${o.progress}%"></div>`;
+  
+  steps.forEach((s, i) => {
+    const isDone = o.progress >= s.p;
+    const isActive = o.progress === s.p && o.progress < 100;
+    html += `<div class="step ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}">
+      <div class="step-dot">${isDone ? '✓' : i+1}</div>
+      <div class="step-label">${s.l}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  
+  if (o.progress < 100) {
+    html += `<div class="tracker-time">⏱ Курьер приедет через ~${(100 - o.progress) / 25 * 30} мин</div>`;
+  } else {
+    html += `<div class="tracker-time" style="color:var(--lime)">✅ Заказ доставлен!</div>`;
+  }
+  
+  el.innerHTML = html;
+}
+
+// Перехватываем оформление заказа, чтобы запустить трекер
+const originalSubmit = $("coSubmit").onclick;
+$("coSubmit").onclick = function() {
+  // Вызываем оригинальную функцию
+  if (originalSubmit) originalSubmit.call(this);
+  
+  // Если заказ успешно создан (модалка успеха открылась)
+  setTimeout(() => {
+    if ($("successModal").classList.contains("open")) {
+      const lastOrder = orderHistory[0];
+      if (lastOrder && lastOrder.status === "Новый") {
+        lastOrder.status = "Принят";
+        lastOrder.progress = 0;
+        saveUserData();
+        startTracking(lastOrder.id);
+      }
+    }
+  }, 100);
+};
+
+// Обновляем renderAccount, чтобы добавить трекер в историю заказов
+const oldRenderAccount = renderAccount;
+renderAccount = function() {
+  oldRenderAccount();
+  if (!currentUser) return;
+  
+  // Добавляем трекеры к заказам
+  orderHistory.forEach(o => {
+    const orderEl = document.querySelector(`.order-item[data-oid="${o.id}"]`);
+    if (orderEl) {
+      const trackerDiv = document.createElement("div");
+      trackerDiv.id = `tracker_${o.id}`;
+      trackerDiv.className = "tracker";
+      orderEl.appendChild(trackerDiv);
+      updateTrackerUI(o.id);
+    }
+  });
+};
+
+// Автозапуск трекеров для активных заказов при загрузке
+loadUserData();
+orderHistory.forEach(o => {
+  if (o.progress !== undefined && o.progress < 100) {
+    startTracking(o.id);
+  }
+});
+</script>
+</body>
+</html>
